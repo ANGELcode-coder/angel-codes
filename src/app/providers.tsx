@@ -4,12 +4,15 @@ import { useEffect } from "react";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-// Kept in sync with the section order rendered in `app/page.tsx`, so J/K
-// keyboard navigation moves through sections in the order they appear.
 const sectionIds = [
-  "home", "about", "skills", "capabilities", "experience", "projects",
-  "services", "certifications", "github", "accomplishments", "blog",
-  "resume", "contact",
+  "home",
+  "about",
+  "skills",
+  "experience",
+  "projects",
+  "blog",
+  "resume",
+  "contact",
 ];
 
 export function Providers({ children }: { children: React.ReactNode }) {
@@ -52,14 +55,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider
       attribute="class"
-      defaultTheme="dark"
+      defaultTheme="light"
       enableSystem={false}
       enableColorScheme
       disableTransitionOnChange
     >
-      <TooltipProvider delay={200}>
-        {children}
-      </TooltipProvider>
+      <TooltipProvider delay={200}>{children}</TooltipProvider>
     </ThemeProvider>
   );
 }

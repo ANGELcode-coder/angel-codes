@@ -10,12 +10,12 @@ export function generateResume() {
 
   function addSection(title: string) {
     y += 6;
-    doc.setFillColor(255, 45, 120);
+    doc.setFillColor(79, 70, 229);
     doc.rect(margin, y, contentWidth, 0.8, "F");
     y += 4;
     doc.setFont("helvetica", "bold");
     doc.setFontSize(13);
-    doc.setTextColor(214, 10, 88);
+    doc.setTextColor(79, 70, 229);
     doc.text(title.toUpperCase(), margin, y);
     y += 2;
     doc.setFont("helvetica", "normal");
@@ -50,7 +50,7 @@ export function generateResume() {
     });
   }
 
-  doc.setFillColor(4, 3, 10);
+  doc.setFillColor(79, 70, 229);
   doc.rect(0, 0, pageWidth, 45, "F");
 
   doc.setFont("helvetica", "bold");
@@ -60,7 +60,7 @@ export function generateResume() {
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(10);
-  doc.setTextColor(0, 245, 255);
+  doc.setTextColor(255, 228, 230);
   doc.text("Software Engineer & Full-Stack Developer", pageWidth / 2, 28, { align: "center" });
   doc.setTextColor(200, 200, 200);
   doc.setFontSize(9);
@@ -112,7 +112,7 @@ export function generateResume() {
     }
     doc.setFont("helvetica", "bold");
     doc.setFontSize(10);
-    doc.setTextColor(214, 10, 88);
+    doc.setTextColor(79, 70, 229);
     doc.text(cat.title, skillX, y);
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);

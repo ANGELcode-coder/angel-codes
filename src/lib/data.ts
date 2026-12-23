@@ -1,3 +1,5 @@
+import { DEV_TO_URL, GITHUB_URL, LINKEDIN_URL } from "./site";
+
 export const personalInfo = {
   name: "Angel Zee Ngoh",
   tagline:
@@ -12,9 +14,9 @@ export const personalInfo = {
     "Banking Technology Enthusiast",
   ],
   social: {
-    github: "https://github.com/ANGELcode-coder",
-    linkedin: "https://www.linkedin.com/in/angel-zee-ngoh",
-    devto: "https://dev.to/angel_zeengoh_0fc1818af4",
+    github: GITHUB_URL,
+    linkedin: LINKEDIN_URL,
+    devto: DEV_TO_URL,
     email: "mailto:ngohangelzee@gmail.com",
   },
 };
@@ -44,48 +46,56 @@ export const featuredTech = [
 export const skillCategories = [
   {
     title: "Languages",
+    icon: "code",
     skills: ["JavaScript", "TypeScript", "Python", "PHP", "Java", "Kotlin", "SQL"],
-    color: "#ff2d78",
+    color: "#4F46E5",
   },
   {
     title: "Frontend",
+    icon: "layout",
     skills: ["React", "Next.js", "Vite", "Tailwind CSS", "Bootstrap", "HTML/CSS", "Framer Motion"],
-    color: "#00f5ff",
+    color: "#E11D48",
   },
   {
     title: "Backend",
+    icon: "server",
     skills: ["Node.js", "Express", "NestJS", "REST APIs", "JWT Auth", "RBAC", "Python"],
-    color: "#8b5cf6",
+    color: "#4F46E5",
   },
   {
     title: "Databases",
+    icon: "database",
     skills: ["PostgreSQL", "MySQL", "Supabase", "MongoDB", "Database Design"],
-    color: "#00f5ff",
+    color: "#E11D48",
   },
   {
     title: "Mobile",
+    icon: "smartphone",
     skills: ["React Native", "Expo", "Android Studio", "Kotlin"],
-    color: "#c6ff00",
+    color: "#4F46E5",
   },
   {
     title: "AI & Prompt Engineering",
+    icon: "sparkles",
     skills: [
       "Generative AI", "Prompt Engineering", "Google Gemini", "Vertex AI",
       "TensorFlow", "Pandas", "Scikit-learn", "Google Colab",
     ],
-    color: "#8b5cf6",
+    color: "#E11D48",
   },
   {
     title: "Cloud & Deployment",
-    skills: ["Vercel", "Netlify", "Railway", "Docker", "GitHub", "Linux", "Firebase"],
-    color: "#ffb020",
+    icon: "cloud",
+    skills: ["Vercel", "Netlify", "Railway", "Docker", "Linux", "Firebase"],
+    color: "#4F46E5",
   },
   {
     title: "Tools & Methods",
+    icon: "wrench",
     skills: ["Git", "GitHub", "VS Code", "Postman", "DBeaver", "Figma", "Agile", "Technical Writing"],
-    color: "#00f5ff",
+    color: "#E11D48",
   },
-];
+] as const;
 
 export const experiences = [
   {
@@ -236,15 +246,10 @@ export const capabilities = [
 ];
 
 export const navLinks = [
-  { label: "Home", href: "#home" },
   { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Capabilities", href: "#capabilities" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "GitHub", href: "#github" },
-  { label: "Blog", href: "/blog" },
+  { label: "Blog", href: "#blog" },
   { label: "Resume", href: "#resume" },
   { label: "Contact", href: "#contact" },
 ];

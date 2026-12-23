@@ -1,11 +1,13 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ExternalLink, Calendar, Clock, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DEV_TO_URL } from "@/lib/site";
+import { stripMarkdown } from "@/lib/markdown";
 
 interface BlogPost {
   title: string;
@@ -14,13 +16,11 @@ interface BlogPost {
   readTime: string;
   url: string;
   tags: string[];
-  source: "dev.to" | "Google Developers";
+  source: "dev.to" | "Google Developers" | "local";
   coverImage?: string;
 }
 
 export function Blog() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<"all" | "dev.to" | "local">("all");
@@ -37,7 +37,7 @@ export function Blog() {
   const sources = ["all", "dev.to", "local"] as const;
 
   return (
-    <SectionWrapper id="blog" className="bg-void-2/30">
+    <SectionWrapper id="blog">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Blog"
@@ -49,13 +49,13 @@ export function Blog() {
             <button
               key={s}
               onClick={() => setFilter(s)}
-              className={`px-4 py-2 clip-corners-sm font-mono text-xs uppercase tracking-widest transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors cursor-pointer ${
                 filter === s
-                  ? "bg-neon-pink text-void glow"
-                  : "bg-void-3/50 border border-neon-violet/20 text-neon-muted hover:text-neon-cyan hover:border-neon-cyan/50"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-card border border-border text-muted-foreground hover:text-foreground"
               }`}
             >
-              {s === "all" ? "All Sources" : s}
+              {s === "all" ? "All sources" : s}
             </button>
           ))}
         </div>
@@ -67,48 +67,42 @@ export function Blog() {
         ) : filtered.length === 0 ? (
           <p className="text-center text-muted-foreground py-16">No articles found.</p>
         ) : (
-          <div ref={ref} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((post, i) => (
               <motion.a
                 key={post.url}
                 href={post.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative p-6 clip-corners-sm bg-card/70 border border-neon-violet/20 hover:border-neon-pink/50 hover:shadow-[0_0_28px_-6px_rgba(255,45,120,0.5)] transition-all duration-300 flex flex-col"
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                whileHover={{ y: -4 }}
+                target={post.source === "local" ? undefined : "_blank"}
+                rel={post.source === "local" ? undefined : "noopener noreferrer"}
+                className="card-lift group p-6 rounded-xl bg-card border border-border flex flex-col"
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ delay: i * 0.04, duration: 0.35 }}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-neon-cyan to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
-                />
                 <div className="flex-1">
                   <div className="flex flex-wrap gap-1.5 mb-3">
-                    <span
-                      className="px-2 py-0.5 hud-label text-neon-pink bg-neon-pink/10 border border-neon-pink/25"
-                    >
+                    <span className="px-2 py-0.5 rounded-full text-xs font-medium text-primary bg-primary/10 border border-primary/20">
                       {post.source}
                     </span>
                     {post.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 font-mono text-[10px] text-neon-muted bg-void-3/60 border border-neon-violet/20"
+                        className="px-2 py-0.5 rounded-md text-xs text-muted-foreground bg-muted border border-border"
                       >
                         {tag}
                       </span>
                     ))}
                   </div>
-                  <h3 className="text-base font-heading font-semibold text-foreground group-hover:text-neon-pink transition-colors mb-2 line-clamp-2">
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors mb-2 line-clamp-2">
                     {post.title}
                   </h3>
                   <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
-                    {post.excerpt}
+                    {stripMarkdown(post.excerpt)}
                   </p>
                 </div>
-                <div className="flex items-center justify-between pt-4 border-t border-neon-violet/15">
-                  <div className="flex items-center gap-3 text-xs font-mono text-neon-muted">
+                <div className="flex items-center justify-between pt-4 border-t border-border">
+                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
                     <span className="flex items-center gap-1">
                       <Calendar className="w-3 h-3" />
                       {post.date}
@@ -118,30 +112,21 @@ export function Blog() {
                       {post.readTime}
                     </span>
                   </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-neon-muted group-hover:text-neon-pink transition-colors" />
+                  <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
                 </div>
               </motion.a>
             ))}
           </div>
         )}
 
-        <motion.div
-          className="text-center mt-10"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-        >
-          <a
-            href="https://dev.to/angelngoh"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Button variant="neon" className="gap-2 h-11">
-              View All Articles
+        <div className="text-center mt-10">
+          <a href={DEV_TO_URL} target="_blank" rel="noopener noreferrer">
+            <Button variant="neon" className="gap-2 h-11 px-5">
+              View all articles
               <ExternalLink className="w-4 h-4" />
             </Button>
           </a>
-        </motion.div>
+        </div>
       </div>
     </SectionWrapper>
   );

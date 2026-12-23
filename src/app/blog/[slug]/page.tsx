@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
 import { blogPosts } from "@/lib/blog/posts";
 import { ShareButtons } from "@/components/blog/ShareButtons";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -38,6 +40,8 @@ export default async function BlogPostPage({ params }: Props) {
   const postUrl = `${siteUrl}/blog/${post.slug}`;
 
   return (
+    <>
+    <Navbar />
     <div className="min-h-screen bg-background">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
         <Link
@@ -52,7 +56,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-0.5 font-mono text-[10px] text-neon-pink bg-neon-pink/10 border border-neon-pink/25"
+                className="px-2 py-0.5 rounded-md text-xs text-primary bg-primary/10 border border-primary/20"
               >
                 {tag}
               </span>
@@ -75,7 +79,7 @@ export default async function BlogPostPage({ params }: Props) {
         </header>
 
         <div className="border-t border-border/50 pt-8">
-          <div className="prose prose-invert prose-headings:text-foreground prose-p:text-muted-foreground prose-code:text-neon-pink prose-pre:bg-card prose-pre:border prose-pre:border-border/50 prose-a:text-neon-pink max-w-none">
+          <div className="prose prose-headings:text-foreground prose-p:text-muted-foreground prose-code:text-primary prose-pre:bg-card prose-pre:border prose-pre:border-border/50 prose-a:text-primary max-w-none dark:prose-invert">
             {post.content.split("\n").map((line, i) => {
               if (line.startsWith("## ")) {
                 return (
@@ -125,5 +129,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </article>
     </div>
+    <Footer />
+    </>
   );
 }

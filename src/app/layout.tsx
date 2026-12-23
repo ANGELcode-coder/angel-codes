@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { Chakra_Petch, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
-import { CursorTrailWrapper } from "@/components/layout/CursorTrailWrapper";
 import { ScrollMotion } from "@/components/layout/ScrollMotion";
-import { ScanlineOverlay } from "@/components/ui/ScanlineOverlay";
 import {
   SITE_URL,
   SITE_NAME,
   AUTHOR_NAME,
+  DEV_TO_URL,
+  GITHUB_URL,
+  LINKEDIN_URL,
 } from "@/lib/site";
 import "./globals.css";
-
-const chakraPetch = Chakra_Petch({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-chakra-petch",
-  display: "swap",
-});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -86,12 +80,20 @@ const jsonLd = {
     addressCountry: "CM",
   },
   email: "ngohangelzee@gmail.com",
-  sameAs: [
-    "https://github.com/ANGELcode-coder",
-    "https://www.linkedin.com/in/angel-zee-ngoh",
-    "https://dev.to/angel_zeengoh_0fc1818af4",
-  ],
+  sameAs: [GITHUB_URL, LINKEDIN_URL, DEV_TO_URL],
 };
+
+const themeInitScript = `
+(function(){
+  try {
+    var stored = localStorage.getItem('theme');
+    var theme = stored === 'dark' ? 'dark' : 'light';
+    var root = document.documentElement;
+    root.classList.toggle('dark', theme === 'dark');
+    root.style.colorScheme = theme;
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -101,10 +103,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${chakraPetch.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link
           rel="alternate"
@@ -117,13 +120,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col antialiased">
+      <body className="min-h-screen flex flex-col antialiased bg-background text-foreground">
         <Providers>
-          <ScrollMotion>
-            <CursorTrailWrapper />
-            {children}
-            <ScanlineOverlay />
-          </ScrollMotion>
+          <ScrollMotion>{children}</ScrollMotion>
         </Providers>
       </body>
     </html>
