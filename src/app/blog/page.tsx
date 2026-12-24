@@ -6,6 +6,12 @@ import { blogPosts } from "@/lib/blog/posts";
 export const metadata: Metadata = {
   title: "Blog | Angel Zee Ngoh",
   description: "Articles on software engineering, full-stack development, and mobile development.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: "Blog | Angel Zee Ngoh",
+    description: "Articles on software engineering, full-stack development, and mobile development.",
+    url: "/blog",
+  },
 };
 
 export default function BlogPage() {
