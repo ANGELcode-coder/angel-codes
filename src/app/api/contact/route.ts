@@ -22,7 +22,7 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    if (isRateLimited(ip)) {
+    if (await isRateLimited(ip)) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 }
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     const { name, email, subject, message } = validation.data;
     const safeReplyTo = stripHeaderBreaks(email);
     const safeSubject = stripHeaderBreaks(subject);
-    const safeFromName = stripHeaderBreaks(name).replace(/"/g, "");
+    const safeFromName = stripHeaderBreaks(name).replace(/["\\]/g, "");
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
