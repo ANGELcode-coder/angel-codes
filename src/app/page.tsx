@@ -1,5 +1,3 @@
-"use client";
-
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
@@ -17,6 +15,8 @@ import { Accomplishments } from "@/components/sections/Accomplishments";
 import { Blog } from "@/components/sections/Blog";
 import { Resume } from "@/components/sections/Resume";
 import { Contact } from "@/components/sections/Contact";
+
+export const revalidate = 3600;
 
 export default function Home() {
   return (

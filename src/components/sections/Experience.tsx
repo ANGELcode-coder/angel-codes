@@ -1,9 +1,7 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TechBadge } from "@/components/ui/TechBadge";
+import { FadeIn } from "@/components/ui/FadeIn";
 import { experiences } from "@/lib/data";
 
 export function Experience() {
@@ -17,13 +15,13 @@ export function Experience() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">
           {experiences.map((exp, i) => (
-            <motion.article
+            <FadeIn
               key={`${exp.company}-${exp.title}`}
               className="card-lift p-6 rounded-xl bg-card border border-border"
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ delay: i * 0.05, duration: 0.4 }}
+              delay={i * 0.05}
+              duration={0.4}
+              y={16}
+              amount={0.2}
             >
               <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
                 {exp.period}
@@ -51,7 +49,7 @@ export function Experience() {
                   <TechBadge key={tech} name={tech} />
                 ))}
               </div>
-            </motion.article>
+            </FadeIn>
           ))}
         </div>
       </div>

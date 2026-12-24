@@ -1,6 +1,4 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { ElementType } from "react";
 import {
   Cloud,
   Code2,
@@ -17,6 +15,7 @@ import {
 } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { FadeIn } from "@/components/ui/FadeIn";
 import { capabilities, skillCategories } from "@/lib/data";
 import { services, type Service } from "@/lib/data.community";
 
@@ -31,7 +30,7 @@ const SKILL_ICONS = {
   wrench: Wrench,
 } as const;
 
-const SERVICE_ICONS: Record<Service["icon"], React.ElementType> = {
+const SERVICE_ICONS: Record<Service["icon"], ElementType> = {
   code: Code2,
   api: Webhook,
   database: Wallet,
@@ -60,13 +59,13 @@ export function Skills() {
           {skillCategories.map((category, i) => {
             const Icon = SKILL_ICONS[category.icon];
             return (
-              <motion.article
+              <FadeIn
                 key={category.title}
                 className="card-lift p-5 rounded-xl bg-card border border-border"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: i * 0.04, duration: 0.4 }}
+                delay={i * 0.04}
+                duration={0.4}
+                y={16}
+                amount={0.2}
               >
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-9 h-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
@@ -84,7 +83,7 @@ export function Skills() {
                     </span>
                   ))}
                 </div>
-              </motion.article>
+              </FadeIn>
             );
           })}
         </div>
@@ -96,17 +95,17 @@ export function Skills() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {capabilities.slice(0, 6).map((item, i) => (
-              <motion.div
+              <FadeIn
                 key={item.label}
                 className="card-lift p-5 rounded-xl bg-card border border-border"
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ delay: i * 0.04, duration: 0.4 }}
+                delay={i * 0.04}
+                duration={0.4}
+                y={16}
+                amount={0.2}
               >
                 <h4 className="font-semibold text-foreground mb-1.5">{item.label}</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.detail}</p>
-              </motion.div>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -120,20 +119,20 @@ export function Skills() {
             {featuredServices.map((service, i) => {
               const Icon = SERVICE_ICONS[service.icon];
               return (
-                <motion.article
+                <FadeIn
                   key={service.id}
                   className="card-lift p-6 rounded-xl bg-card border border-border flex flex-col"
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ delay: i * 0.04, duration: 0.4 }}
+                  delay={i * 0.04}
+                  duration={0.4}
+                  y={16}
+                  amount={0.2}
                 >
                   <div className="w-10 h-10 rounded-lg bg-accent/10 text-accent flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h4 className="font-semibold text-foreground mb-2">{service.title}</h4>
                   <p className="text-sm text-muted-foreground leading-relaxed">{service.summary}</p>
-                </motion.article>
+                </FadeIn>
               );
             })}
           </div>

@@ -1,11 +1,10 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Image from "next/image";
-import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { SiGithub, SiDevdotto } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
+import { FadeIn } from "@/components/ui/FadeIn";
+import { HeroActions } from "@/components/sections/HeroActions";
 
 const roles = [
   "Full-stack engineer",
@@ -14,13 +13,6 @@ const roles = [
 ];
 
 export function Hero() {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top, behavior: "smooth" });
-  };
-
   return (
     <section
       id="home"
@@ -33,12 +25,7 @@ export function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <motion.div
-            className="order-2 lg:order-1"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <FadeIn className="order-2 lg:order-1" mode="mount" y={18} duration={0.5}>
             <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-card text-sm text-foreground">
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/70 animate-ping motion-reduce:animate-none" />
@@ -67,22 +54,7 @@ export function Hero() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 mb-8">
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-lg bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors cursor-pointer"
-                onClick={() => scrollTo("projects")}
-              >
-                View Projects
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-primary/40 transition-colors cursor-pointer"
-                onClick={() => scrollTo("resume")}
-              >
-                <Download className="w-4 h-4" />
-                Resume
-              </button>
+              <HeroActions />
               <a
                 href={personalInfo.social.email}
                 className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent/40 transition-colors"
@@ -121,13 +93,14 @@ export function Hero() {
                 {personalInfo.location}
               </span>
             </div>
-          </motion.div>
+          </FadeIn>
 
-          <motion.div
+          <FadeIn
             className="order-1 lg:order-2 flex justify-center lg:justify-end"
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            mode="mount"
+            y={18}
+            delay={0.08}
+            duration={0.55}
           >
             <div className="relative w-full max-w-[220px] sm:max-w-xs lg:max-w-md">
               <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-accent/25" />
@@ -142,7 +115,7 @@ export function Hero() {
                 />
               </div>
             </div>
-          </motion.div>
+          </FadeIn>
         </div>
       </div>
     </section>

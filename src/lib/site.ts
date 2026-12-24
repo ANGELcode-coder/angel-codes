@@ -2,7 +2,7 @@
  * Single source of truth for site-wide identity, URLs and social handles.
  *
  * Kept in one module so the sitemap, JSON-LD, canonical URLs and blog feed can
- * never drift apart again, they previously pointed at a domain that 404'd.
+ * never drift apart again. They previously pointed at a domain that 404'd.
  */
 
 export const SITE_URL = "https://angel-codes-portfolio.vercel.app";
