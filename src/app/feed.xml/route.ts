@@ -6,7 +6,7 @@ import { blogPosts } from "@/lib/blog/posts";
  * Atom feed for the portfolio's own written articles.
  *
  * Previously this fetched its own `/api/blog` route over `http://localhost:3000`,
- * which never resolves in production — so the feed was always empty. Importing
+ * which never resolves in production, so the feed was always empty. Importing
  * the posts directly removes the network hop and the failure mode.
  */
 export async function GET() {

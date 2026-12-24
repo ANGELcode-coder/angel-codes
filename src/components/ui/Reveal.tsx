@@ -30,7 +30,7 @@ interface RevealProps {
  * scrolling, and reads as a gimmick on content the user has already seen.
  *
  * Falls back to simply rendering the children if GSAP is unavailable or the
- * user prefers reduced motion — content must never be trapped at opacity 0.
+ * user prefers reduced motion, content must never be trapped at opacity 0.
  */
 export function Reveal({
   children,

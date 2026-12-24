@@ -11,7 +11,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * Performance budget:
  *  - Client-only, and initialised after first paint, so GSAP and Lenis stay out
  *    of the critical rendering path.
- *  - Skipped entirely for reduced-motion users and coarse pointers — they get
+ *  - Skipped entirely for reduced-motion users and coarse pointers, they get
  *    zero animation JS rather than animation they cannot see.
  *  - GSAP and Lenis share one rAF ticker instead of running two.
  *  - `ignoreMobileResize` avoids the known address-bar thrash where a height
