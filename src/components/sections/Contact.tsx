@@ -25,6 +25,7 @@ export function Contact() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
       subject: (form.elements.namedItem("subject") as HTMLInputElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+      contactRef: (form.elements.namedItem("contactRef") as HTMLInputElement | null)?.value ?? "",
     };
 
     try {
@@ -160,6 +161,21 @@ export function Contact() {
               </div>
             ) : (
               <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-card p-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[10000px] h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="contactRef">Contact reference</label>
+                  <input
+                    id="contactRef"
+                    name="contactRef"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="new-password"
+                    aria-hidden="true"
+                    defaultValue=""
+                  />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium text-foreground">

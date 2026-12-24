@@ -1,3 +1,8 @@
+import {
+  consumeRateLimit,
+  resetPersistentRateLimitStore,
+} from "./rateLimitStore";
+
 export const CONTACT_LIMITS = {
   name: 100,
   email: 254,
@@ -12,8 +17,6 @@ export const CONTACT_RATE_LIMIT = {
 
 const EMAIL_PATTERN =
   /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
-
-const rateLimitHits = new Map<string, number[]>();
 
 export type ContactFields = {
   name: string;
@@ -68,7 +71,11 @@ export function isHoneypotTriggered(body: unknown): boolean {
     return false;
   }
   const payload = body as Record<string, unknown>;
-  return isHoneypotFilled(payload.website) || isHoneypotFilled(payload.company);
+  return (
+    isHoneypotFilled(payload.contactRef) ||
+    isHoneypotFilled(payload.website) ||
+    isHoneypotFilled(payload.company)
+  );
 }
 
 export function validateContactPayload(body: unknown): ContactValidationResult {
@@ -116,13 +123,20 @@ export function validateContactPayload(body: unknown): ContactValidationResult {
   };
 }
 
+function firstForwardedIp(value: string | null): string | null {
+  if (!value) {
+    return null;
+  }
+  const first = value.split(",")[0]?.trim();
+  return first || null;
+}
+
 export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) {
-      return first;
-    }
+  const vercelForwarded = firstForwardedIp(
+    request.headers.get("x-vercel-forwarded-for")
+  );
+  if (vercelForwarded) {
+    return vercelForwarded;
   }
 
   const realIp = request.headers.get("x-real-ip")?.trim();
@@ -130,27 +144,28 @@ export function getClientIp(request: Request): string {
     return realIp;
   }
 
+  const forwarded = firstForwardedIp(request.headers.get("x-forwarded-for"));
+  if (forwarded) {
+    return forwarded;
+  }
+
   return "unknown";
 }
 
-export function isRateLimited(ip: string, now = Date.now()): boolean {
-  const windowStart = now - CONTACT_RATE_LIMIT.windowMs;
-  const recent = (rateLimitHits.get(ip) ?? []).filter(
-    (timestamp) => timestamp > windowStart
-  );
-
-  if (recent.length >= CONTACT_RATE_LIMIT.maxRequests) {
-    rateLimitHits.set(ip, recent);
-    return true;
-  }
-
-  recent.push(now);
-  rateLimitHits.set(ip, recent);
-  return false;
+export async function isRateLimited(
+  ip: string,
+  now = Date.now()
+): Promise<boolean> {
+  return consumeRateLimit({
+    ip,
+    now,
+    windowMs: CONTACT_RATE_LIMIT.windowMs,
+    maxRequests: CONTACT_RATE_LIMIT.maxRequests,
+  });
 }
 
-export function resetRateLimitStore(): void {
-  rateLimitHits.clear();
+export async function resetRateLimitStore(): Promise<void> {
+  await resetPersistentRateLimitStore();
 }
 
 export function buildContactEmailHtml(fields: ContactFields): string {

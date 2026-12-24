@@ -22,7 +22,16 @@ export async function POST(request: Request) {
     }
 
     const ip = getClientIp(request);
-    if (isRateLimited(ip)) {
+    let limited = false;
+    try {
+      limited = await isRateLimited(ip);
+    } catch (error) {
+      console.warn(
+        "Contact rate limiter failed unexpectedly; allowing the request to continue.",
+        error
+      );
+    }
+    if (limited) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         { status: 429 }
@@ -41,7 +50,7 @@ export async function POST(request: Request) {
     const { name, email, subject, message } = validation.data;
     const safeReplyTo = stripHeaderBreaks(email);
     const safeSubject = stripHeaderBreaks(subject);
-    const safeFromName = stripHeaderBreaks(name).replace(/"/g, "");
+    const safeFromName = stripHeaderBreaks(name).replace(/["\\]/g, "");
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
