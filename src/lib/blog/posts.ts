@@ -180,7 +180,7 @@ Spring Boot provides a solid foundation for building scalable REST APIs. Combine
     slug: "nextjs-app-router-deep-dive",
     title: "Next.js App Router: A Deep Dive",
     excerpt:
-      "Explore the Next.js App Router pattern — server components, layouts, data fetching, and how to build modern full-stack applications with React Server Components.",
+      "Explore the Next.js App Router pattern, including server components, layouts, data fetching, and how to build modern full-stack applications with React Server Components.",
     date: "Feb 20, 2026",
     readTime: "6 min read",
     tags: ["Next.js", "React", "TypeScript"],
