@@ -18,7 +18,7 @@ export const services: Service[] = [
     id: "fullstack",
     title: "Full-Stack Web Development",
     summary:
-      "Complete web applications from database to interface — the whole product lifecycle in one delivery.",
+      "Complete web applications from database to interface, the whole product lifecycle in one delivery.",
     deliverables: [
       "React & TypeScript frontends",
       "Node.js / Express backends",
@@ -189,7 +189,7 @@ export const gallery: GalleryItem[] = [
     alt: "Angel viewing an exhibition with peers at a gallery space",
     caption: "Exhibition visit",
     context:
-      "A day away from the screen — the same instinct behind my open-source AI nature project.",
+      "A day away from the screen, the same instinct behind my open-source AI nature project.",
     year: "2026",
   },
 ];
@@ -213,7 +213,7 @@ export const accomplishments: Accomplishment[] = [
     id: "hacktoberfest",
     title: "Organised Hacktoberfest Yaoundé 2026",
     detail:
-      "Coordinated a community programme introducing developers and complete beginners to open-source contribution — covering Git, GitHub, pull requests, beginner-friendly repositories and open-source AI. Handled community activities, technical support, communication and learning sessions.",
+      "Coordinated a community programme introducing developers and complete beginners to open-source contribution, covering Git, GitHub, pull requests, beginner-friendly repositories and open-source AI. Handled community activities, technical support, communication and learning sessions.",
     metric: "Open-source onboarding",
     category: "community",
   },
@@ -229,7 +229,7 @@ export const accomplishments: Accomplishment[] = [
     id: "digimark",
     title: "Software Developer at DigiMark Consulting SARL",
     detail:
-      "Worked within the Software Engineering department on web applications, Laravel and React/TypeScript interfaces, PostgreSQL databases, API integration, debugging, testing, documentation and Git/GitHub collaboration — including e-learning, incubation management and research laboratory systems.",
+      "Worked within the Software Engineering department on web applications, Laravel and React/TypeScript interfaces, PostgreSQL databases, API integration, debugging, testing, documentation and Git/GitHub collaboration, including e-learning, incubation management and research laboratory systems.",
     metric: "Full-stack, documented",
     category: "professional",
   },
@@ -246,7 +246,7 @@ export const accomplishments: Accomplishment[] = [
     title: "B.Sc. Software Engineering, YIBS",
     detail:
       "Graduated from Yaoundé International Business School after an HND in Computer Software Engineering, combining software engineering study with systems design and project management.",
-    metric: "2025 — 2026",
+    metric: "2025, 2026",
     category: "professional",
   },
   {

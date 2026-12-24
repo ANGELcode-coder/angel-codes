@@ -16,7 +16,7 @@ interface MagneticProps {
  * Pulls an element slightly toward the cursor while it is hovered.
  *
  * Uses GSAP's `quickTo` so pointer movement updates a transform through a single
- * cached tween rather than creating a new tween per mousemove event — which is
+ * cached tween rather than creating a new tween per mousemove event, which is
  * what makes this cheap enough to leave enabled.
  *
  * Returns to rest on leave. Disabled for reduced motion and coarse pointers.

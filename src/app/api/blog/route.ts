@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { DEV_TO_USERNAME } from "@/lib/site";
 import { blogPosts } from "@/lib/blog/posts";
+import { stripMarkdown } from "@/lib/markdown";
 
 export interface BlogPost {
   title: string;
@@ -38,7 +39,7 @@ interface DevToArticle {
 /**
  * Fetches published dev.to articles for the configured handle.
  *
- * The handle previously pointed at `angelngoh`, which does not exist — the real
+ * The handle previously pointed at `angelngoh`, which does not exist, the real
  * account is `angel_zeengoh_0fc1818af4`. Any failure resolves to an empty list
  * so the section degrades to local posts instead of erroring.
  */
@@ -55,7 +56,7 @@ async function fetchDevTo(): Promise<BlogPost[]> {
 
     return data.map((article) => ({
       title: article.title,
-      excerpt: article.description || "",
+      excerpt: stripMarkdown(article.description || ""),
       date: new Date(article.published_at).toLocaleDateString("en-US", {
         year: "numeric",
         month: "short",

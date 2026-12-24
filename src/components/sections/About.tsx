@@ -1,38 +1,30 @@
 "use client";
 
-import { useRef } from "react";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { timelineEvents } from "@/lib/data";
 import Image from "next/image";
 
 export function About() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
   return (
     <SectionWrapper id="about">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="About Me"
-          subtitle="My journey into software engineering and beyond"
+          title="About"
+          subtitle="Software engineering with a focus on banking and fintech systems"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
           <motion.div
             className="lg:col-span-2 flex justify-center"
-            initial={{ opacity: 0, x: -40 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45 }}
           >
             <div className="relative">
-              {/* Rotating neon ring around the portrait */}
-              <div className="ring-conic absolute -inset-3 clip-corners">
-                <div className="ring-conic-after" />
-              </div>
-              <div className="relative w-64 h-64 md:w-80 md:h-80 clip-corners overflow-hidden border border-neon-violet/30 bg-void-2">
+              <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-border bg-card shadow-sm">
                 <Image
                   src="/profile.jpg"
                   alt="Angel Zee Ngoh"
@@ -40,30 +32,22 @@ export function About() {
                   height={320}
                   className="w-full h-full object-cover"
                 />
-                {/* Neon duotone wash */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-[linear-gradient(160deg,rgba(255,45,120,0.28),transparent_55%,rgba(0,245,255,0.28))] mix-blend-color"
-                />
-              </div>
-              <div className="absolute -bottom-5 -right-5 w-24 h-24 clip-corners bg-neon-pink/10 border border-neon-pink/40 flex items-center justify-center backdrop-blur-sm glow">
-                <span className="text-2xl font-heading font-bold text-neon-pink">&lt;/&gt;</span>
               </div>
             </div>
           </motion.div>
 
           <div className="lg:col-span-3">
             <motion.div
-              ref={ref}
-              initial={{ opacity: 0, x: 40 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.7 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45 }}
             >
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
                 I&apos;m a Computer Engineering student and hands-on software developer with practical
                 experience across full-stack development, REST APIs, databases, authentication,
                 testing and deployment. My work spans management platforms, dashboards and internal
-                digital solutions — including an engineering internship at NFC Bank that exposed me
+                digital solutions, including an engineering internship at NFC Bank that exposed me
                 to how enterprise banking technology is actually delivered.
               </p>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">
@@ -75,19 +59,22 @@ export function About() {
             </motion.div>
 
             <div className="relative">
-              <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-neon-pink via-neon-cyan to-transparent" />
+              <div className="absolute left-4 top-0 bottom-0 w-px bg-border" />
 
               {timelineEvents.map((event, i) => (
                 <motion.div
-                  key={event.year}
+                  key={`${event.year}-${event.event}`}
                   className="relative pl-10 pb-8 last:pb-0"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ delay: i * 0.15, duration: 0.5 }}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: i * 0.05, duration: 0.35 }}
                 >
-                  <div className="absolute left-2 top-1 w-3 h-3 rotate-45 bg-neon-lime border-2 border-background z-10 shadow-[0_0_10px_rgba(198,255,0,0.9)]" />
+                  <div className="absolute left-2.5 top-1.5 w-3 h-3 rounded-full bg-primary border-2 border-background z-10" />
                   <div>
-                    <span className="hud-label text-neon-cyan">{event.year}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">
+                      {event.year}
+                    </span>
                     <p className="text-foreground font-medium mt-1.5">{event.event}</p>
                   </div>
                 </motion.div>
