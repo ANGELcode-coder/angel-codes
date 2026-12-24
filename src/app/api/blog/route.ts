@@ -39,7 +39,7 @@ interface DevToArticle {
 /**
  * Fetches published dev.to articles for the configured handle.
  *
- * The handle previously pointed at `angelngoh`, which does not exist — the real
+ * The handle previously pointed at `angelngoh`, which does not exist, the real
  * account is `angel_zeengoh_0fc1818af4`. Any failure resolves to an empty list
  * so the section degrades to local posts instead of erroring.
  */

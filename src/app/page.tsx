@@ -5,6 +5,8 @@ import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { BackToTop } from "@/components/layout/BackToTop";
 import { Hero } from "@/components/sections/Hero";
+import { Statistics } from "@/components/sections/Statistics";
+import { FeaturedTech } from "@/components/sections/FeaturedTech";
 import { About } from "@/components/sections/About";
 import { Skills } from "@/components/sections/Skills";
 import { Experience } from "@/components/sections/Experience";
@@ -23,6 +25,8 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         <Hero />
+        <Statistics />
+        <FeaturedTech />
         <About />
         <Skills />
         <Experience />

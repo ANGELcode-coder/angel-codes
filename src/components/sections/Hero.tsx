@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import { ArrowRight, Download, Mail, MapPin } from "lucide-react";
-import { personalInfo, statistics } from "@/lib/data";
+import { personalInfo } from "@/lib/data";
 import { SiGithub, SiDevdotto } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 
@@ -24,11 +24,11 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex items-center overflow-hidden pt-24 pb-16"
+      className="relative min-h-[100svh] flex items-center pt-24 pb-16"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_60%),radial-gradient(ellipse_50%_40%_at_0%_100%,color-mix(in_oklab,var(--accent)_10%,transparent),transparent_55%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_60%),radial-gradient(ellipse_45%_35%_at_0%_72%,color-mix(in_oklab,var(--accent)_10%,transparent),transparent_70%)]"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -121,18 +121,6 @@ export function Hero() {
                 {personalInfo.location}
               </span>
             </div>
-
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {statistics.map((stat) => (
-                <div key={stat.label} className="rounded-xl border border-border bg-card px-4 py-3">
-                  <dt className="text-xs text-muted-foreground">{stat.label}</dt>
-                  <dd className="text-2xl font-semibold text-foreground tabular-nums">
-                    {stat.value}
-                    {stat.suffix}
-                  </dd>
-                </div>
-              ))}
-            </dl>
           </motion.div>
 
           <motion.div

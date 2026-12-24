@@ -15,7 +15,7 @@ export interface TickerItem {
  * Pinned horizontal scroller.
  *
  * A panel pins while its row of cards translates horizontally, driven by scrubbed
- * scroll progress — the pattern that does most of the work in the award-winning
+ * scroll progress, the pattern that does most of the work in the award-winning
  * portfolios. Two identical copies are rendered and the track is offset by -50%
  * so the loop has no seam.
  *

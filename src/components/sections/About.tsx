@@ -47,7 +47,7 @@ export function About() {
                 I&apos;m a Computer Engineering student and hands-on software developer with practical
                 experience across full-stack development, REST APIs, databases, authentication,
                 testing and deployment. My work spans management platforms, dashboards and internal
-                digital solutions — including an engineering internship at NFC Bank that exposed me
+                digital solutions, including an engineering internship at NFC Bank that exposed me
                 to how enterprise banking technology is actually delivered.
               </p>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-8">

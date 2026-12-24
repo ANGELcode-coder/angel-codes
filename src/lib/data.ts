@@ -3,7 +3,7 @@ import { DEV_TO_URL, GITHUB_URL, LINKEDIN_URL } from "./site";
 export const personalInfo = {
   name: "Angel Zee Ngoh",
   tagline:
-    "Full-stack engineer building secure, scalable banking and fintech systems — from REST APIs and databases to production deployments.",
+    "Full-stack engineer building secure, scalable banking and fintech systems, from REST APIs and databases to production deployments.",
   email: "ngohangelzee@gmail.com",
   phone: "+237 681 286 500",
   location: "Yaoundé, Cameroon",
@@ -118,7 +118,7 @@ export const experiences = [
     achievements: [
       "Completed an engineering internship inside a live banking environment, gaining hands-on exposure to enterprise technology workflows",
       "Gained professional familiarity with the operational context in which secure, reliable digital banking systems are delivered",
-      "Applied software engineering practices — requirements, testing, deployment discipline and documentation — within a regulated organisation",
+      "Applied software engineering practices such as requirements, testing, deployment discipline and documentation within a regulated organisation",
     ],
     technologies: ["Banking Systems", "Secure Development", "Enterprise Workflows", "Documentation"],
   },
@@ -136,7 +136,7 @@ export const experiences = [
   },
   {
     title: "B.Sc. Software Engineering",
-    company: "YIBS — Yaoundé International Business School",
+    company: "YIBS, Yaoundé International Business School",
     period: "2025 - 2026",
     location: "Yaoundé, Cameroon",
     achievements: [
@@ -194,7 +194,7 @@ export {
 
 export const timelineEvents = [
   { year: "2023", event: "Started Computer Software Engineering at YIBS" },
-  { year: "2025", event: "Engineering Internship at NFC Bank — banking systems exposure" },
+  { year: "2025", event: "Engineering Internship at NFC Bank, banking systems exposure" },
   { year: "2025", event: "Joined Digimark Consulting as Software Developer" },
   { year: "2026", event: "B.Sc. Software Engineering & 24+ Microsoft certifications" },
   { year: "2026", event: "Organised Hackathon 2026 at YIBS" },
@@ -205,7 +205,7 @@ export const timelineEvents = [
 export const capabilities = [
   {
     label: "REST APIs",
-    detail: "Designed around real consumers — validation, versioning, documented contracts.",
+    detail: "Designed around real consumers: validation, versioning, documented contracts.",
   },
   {
     label: "PostgreSQL",

@@ -43,7 +43,7 @@ export function GitHubSection() {
               <p className="text-sm text-muted-foreground mb-3 line-clamp-2">
                 {repo.description}
               </p>
-              {repo.language !== "—" && (
+              {repo.language !== "-" && (
                 <span className="text-xs text-muted-foreground">{repo.language}</span>
               )}
             </motion.a>

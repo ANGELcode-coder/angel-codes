@@ -224,7 +224,7 @@ async function BlogList() {
 }
 \`\`\`
 
-Use \`'use client'\` when you need interactivity — state, effects, or event handlers:
+Use \`'use client'\` when you need interactivity, state, effects, or event handlers:
 
 \`\`\`tsx
 'use client';

@@ -57,7 +57,7 @@ export function Resume() {
             <div className="text-center px-6">
               <FileText className="w-12 h-12 text-primary mx-auto mb-4" />
               <h3 className="text-xl font-semibold text-foreground">
-                Angel Zee Ngoh — Resume
+                Angel Zee Ngoh Resume
               </h3>
               <p className="text-sm text-muted-foreground mt-2">
                 Software Engineer & Full-Stack Developer
@@ -71,8 +71,8 @@ export function Resume() {
                 <h4 className="text-sm font-semibold text-foreground mb-3">Experience</h4>
                 <ul className="space-y-2">
                   {[
-                    "Software Developer — Digimark Consulting",
-                    "Engineering Intern — NFC Bank SA",
+                    "Software Developer, Digimark Consulting",
+                    "Engineering Intern, NFC Bank SA",
                     "Freelance Software Developer",
                   ].map((item) => (
                     <li key={item} className="text-sm text-foreground flex items-start gap-2">
@@ -86,8 +86,8 @@ export function Resume() {
                 <h4 className="text-sm font-semibold text-foreground mb-3">Education</h4>
                 <ul className="space-y-2">
                   {[
-                    "B.Sc. Software Engineering — YIBS, 2025–2026",
-                    "HND Computer Software Engineering — YIBS, 2023–2025",
+                    "B.Sc. Software Engineering, YIBS, 2025–2026",
+                    "HND Computer Software Engineering, YIBS, 2023–2025",
                     "24+ Microsoft & industry certifications",
                   ].map((item) => (
                     <li key={item} className="text-sm text-foreground flex items-start gap-2">

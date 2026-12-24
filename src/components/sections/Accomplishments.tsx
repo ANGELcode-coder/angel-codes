@@ -202,7 +202,7 @@ export function Accomplishments() {
           <div className="flex items-center justify-center gap-2 mb-10">
             <MapPin className="w-4 h-4 text-primary" aria-hidden="true" />
             <h3 className="text-sm font-medium text-muted-foreground">
-              In the field — Yaoundé, Cameroon
+              In the field, Yaoundé, Cameroon
             </h3>
           </div>
 
