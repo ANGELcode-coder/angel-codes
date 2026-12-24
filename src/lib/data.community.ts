@@ -18,7 +18,7 @@ export const services: Service[] = [
     id: "fullstack",
     title: "Full-Stack Web Development",
     summary:
-      "Complete web applications from database to interface, the whole product lifecycle in one delivery.",
+      "Complete web applications from database to interface. The whole product lifecycle in one delivery.",
     deliverables: [
       "React & TypeScript frontends",
       "Node.js / Express backends",
@@ -189,7 +189,7 @@ export const gallery: GalleryItem[] = [
     alt: "Angel viewing an exhibition with peers at a gallery space",
     caption: "Exhibition visit",
     context:
-      "A day away from the screen, the same instinct behind my open-source AI nature project.",
+      "A day away from the screen. The same instinct behind my open-source AI nature project.",
     year: "2026",
   },
 ];

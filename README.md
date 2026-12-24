@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Angel Codes
 
-## Getting Started
+Portfolio site for Angel Zee Ngoh, a software engineer focused on full-stack development, fintech, APIs, and open-source tools.
 
-First, run the development server:
+The live site is [https://angel-codes-portfolio.vercel.app](https://angel-codes-portfolio.vercel.app).
+
+## Tech stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Framer Motion, GSAP, and Lenis for motion
+- Nodemailer for the contact form
+
+## Local setup
+
+1. Clone the repository and install dependencies:
+
+```bash
+npm ci
+```
+
+2. Copy the example environment file and fill in the values you need:
+
+```bash
+cp .env.example .env.local
+```
+
+3. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See [`.env.example`](.env.example) for the full list.
 
-## Learn More
+- `GMAIL_USER`, `GMAIL_APP_PASSWORD`, and `CONTACT_EMAIL` are required to send contact-form mail.
+- Rate limiting uses either `UPSTASH_REDIS_REST_URL` plus `UPSTASH_REDIS_REST_TOKEN`, or `KV_REST_API_URL` plus `KV_REST_API_TOKEN`.
+- If neither Redis pair is set, contact rate limits are stored on disk. `CONTACT_RATE_LIMIT_STORE_PATH` can override the default temp-file path.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev`: start the Next.js development server
+- `npm run build`: create a production build
+- `npm run start`: serve the production build
+- `npm run lint`: run ESLint
+- `npm test`: run the Node test suite
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Branch workflow
 
-## Deploy on Vercel
+- `dev` is the integration branch. Feature work lands here through pull requests.
+- `main` is the production branch.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Do not commit secrets. Keep local credentials in `.env.local`.

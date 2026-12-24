@@ -8,7 +8,7 @@ export const REDIS_REST_TIMEOUT_MS = 2500;
 
 const LOCK_STALE_MS = 10_000;
 const LOCK_RETRY_MS = 15;
-const LOCK_TIMEOUT_MS = 5_000;
+const LOCK_TIMEOUT_MS = 1_000;
 
 export type RateLimitConsumeInput = {
   ip: string;
@@ -103,10 +103,18 @@ export function getRateLimitStorePath(): string {
   return path.join(/* turbopackIgnore: true */ process.cwd(), configured);
 }
 
+function isCompleteRedisPair(
+  url: string | undefined,
+  token: string | undefined
+): boolean {
+  return Boolean(url && token);
+}
+
 function warnPartialRedisPair(
   label: string,
   url: string | undefined,
-  token: string | undefined
+  token: string | undefined,
+  otherPairComplete: boolean
 ): void {
   if (Boolean(url) === Boolean(token)) {
     return;
@@ -119,24 +127,28 @@ function warnPartialRedisPair(
     return;
   }
   warnedPartialPairs.add(message);
-  console.warn(
-    `Contact rate limiter: ${message}. Falling back to the disk store until both values are configured.`
-  );
+  const nextStep = otherPairComplete
+    ? "The other Redis REST pair is fully configured and will be used."
+    : "Falling back to the disk store until both values are configured.";
+  console.warn(`Contact rate limiter: ${message}. ${nextStep}`);
 }
 
 export function getRedisRestConfig(): RedisRestConfig | null {
   const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
   const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
-  warnPartialRedisPair("Upstash Redis REST", upstashUrl, upstashToken);
-  if (upstashUrl && upstashToken) {
-    return { url: upstashUrl, token: upstashToken };
-  }
-
   const kvUrl = process.env.KV_REST_API_URL?.trim();
   const kvToken = process.env.KV_REST_API_TOKEN?.trim();
-  warnPartialRedisPair("Vercel KV REST", kvUrl, kvToken);
-  if (kvUrl && kvToken) {
-    return { url: kvUrl, token: kvToken };
+  const upstashComplete = isCompleteRedisPair(upstashUrl, upstashToken);
+  const kvComplete = isCompleteRedisPair(kvUrl, kvToken);
+
+  warnPartialRedisPair("Upstash Redis REST", upstashUrl, upstashToken, kvComplete);
+  if (upstashComplete) {
+    return { url: upstashUrl as string, token: upstashToken as string };
+  }
+
+  warnPartialRedisPair("Vercel KV REST", kvUrl, kvToken, upstashComplete);
+  if (kvComplete) {
+    return { url: kvUrl as string, token: kvToken as string };
   }
 
   return null;

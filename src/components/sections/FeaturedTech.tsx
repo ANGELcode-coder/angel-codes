@@ -1,7 +1,6 @@
-"use client";
-
-import { motion } from "framer-motion";
+import type { ElementType } from "react";
 import { featuredTech } from "@/lib/data";
+import { FadeIn } from "@/components/ui/FadeIn";
 import {
   SiReact, SiNextdotjs, SiTypescript, SiPython,
   SiTailwindcss, SiDocker, SiGit, SiPostgresql,
@@ -9,7 +8,7 @@ import {
 } from "react-icons/si";
 import { FaJava } from "react-icons/fa";
 
-const iconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, ElementType> = {
   SiReact, SiNextdotjs, SiTypescript, FaJava,
   SiPython, SiTailwindcss, SiDocker, SiGit,
   SiPostgresql, SiNodedotjs, SiVercel,
@@ -27,13 +26,13 @@ export function FeaturedTech() {
           {featuredTech.map((tech, i) => {
             const Icon = iconMap[tech.icon];
             return (
-              <motion.div
+              <FadeIn
                 key={tech.name}
                 className="flex flex-col items-center gap-2"
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.03, duration: 0.3 }}
+                delay={i * 0.03}
+                duration={0.3}
+                y={10}
+                amount={0.3}
               >
                 <div className="card-lift w-12 h-12 rounded-xl bg-card border border-border flex items-center justify-center">
                   {Icon && (
@@ -43,7 +42,7 @@ export function FeaturedTech() {
                 <span className="text-xs text-muted-foreground">
                   {tech.name}
                 </span>
-              </motion.div>
+              </FadeIn>
             );
           })}
         </div>

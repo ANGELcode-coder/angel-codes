@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { Users, Award, Cpu, MapPin } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -30,7 +31,7 @@ function PhotoCard({
   return (
     <motion.figure
       className={cn(
-        "card-lift group relative overflow-hidden rounded-xl border border-border cursor-zoom-in bg-muted",
+        "card-lift group relative overflow-hidden rounded-xl border border-border cursor-zoom-in bg-muted aspect-[4/5]",
         item.span === "wide" ? "sm:col-span-2" : ""
       )}
       initial={{ opacity: 0, y: 12 }}
@@ -39,13 +40,16 @@ function PhotoCard({
       transition={{ delay: index * 0.04, duration: 0.35 }}
       onClick={() => onOpen(index)}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <Image
         src={item.src}
         alt={item.alt}
-        loading="lazy"
-        decoding="async"
-        className="w-full h-full object-cover aspect-[4/5] transition-transform duration-500 group-hover:scale-[1.03]"
+        fill
+        sizes={
+          item.span === "wide"
+            ? "(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 50vw"
+            : "(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+        }
+        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
       />
 
       <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/75 via-black/40 to-transparent">
@@ -102,12 +106,15 @@ function Lightbox({
         exit={{ scale: 0.98, y: 12 }}
         transition={{ duration: 0.2 }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={item.src}
-          alt={item.alt}
-          className="w-full max-h-[70vh] object-contain bg-muted"
-        />
+        <div className="relative w-full h-[70vh] bg-muted">
+          <Image
+            src={item.src}
+            alt={item.alt}
+            fill
+            sizes="(max-width: 896px) 100vw, 896px"
+            className="object-contain"
+          />
+        </div>
 
         <div className="p-5 border-t border-border">
           <h3 className="font-semibold text-foreground mb-1.5">
