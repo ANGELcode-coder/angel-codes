@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { chmod, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createServer } from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { after, before, describe, test } from "node:test";
@@ -8,10 +9,15 @@ import { fileURLToPath } from "node:url";
 import { POST } from "../src/app/api/contact/route";
 import {
   CONTACT_RATE_LIMIT,
+  getClientIp,
+  isHoneypotTriggered,
   isRateLimited,
   resetRateLimitStore,
 } from "../src/lib/contact";
-import { CONTACT_RATE_LIMIT_KEY_PREFIX } from "../src/lib/rateLimitStore";
+import {
+  CONTACT_RATE_LIMIT_KEY_PREFIX,
+  hashRateLimitKey,
+} from "../src/lib/rateLimitStore";
 import { startUpstashMockServer, type UpstashMockServer } from "./upstash-mock";
 
 const testsDir = path.dirname(fileURLToPath(import.meta.url));
@@ -182,8 +188,8 @@ describe("file-backed contact rate limiter", () => {
       string,
       number[]
     >;
-    assert.equal(stored[staleIp], undefined);
-    assert.deepEqual(stored[ip], [afterWindow]);
+    assert.equal(stored[hashRateLimitKey(staleIp)], undefined);
+    assert.deepEqual(stored[hashRateLimitKey(ip)], [afterWindow]);
   });
 
   test("survives a real process restart against the same store file", async () => {
@@ -232,7 +238,7 @@ describe("Redis REST contact rate limiter", () => {
     assert.deepEqual(allowed, [false, false, false, false, false]);
     assert.equal(await isRateLimited(ip, now + 10), true);
     assert.equal(
-      mock.get(`${CONTACT_RATE_LIMIT_KEY_PREFIX}${ip}`)?.split(",").length,
+      mock.get(`${CONTACT_RATE_LIMIT_KEY_PREFIX}${hashRateLimitKey(ip)}`)?.split(",").length,
       5
     );
   });
@@ -247,7 +253,10 @@ describe("Redis REST contact rate limiter", () => {
 
     const afterWindow = now + CONTACT_RATE_LIMIT.windowMs + 1;
     assert.equal(await isRateLimited(ip, afterWindow), false);
-    assert.equal(mock.get(`${CONTACT_RATE_LIMIT_KEY_PREFIX}${ip}`), String(afterWindow));
+    assert.equal(
+      mock.get(`${CONTACT_RATE_LIMIT_KEY_PREFIX}${hashRateLimitKey(ip)}`),
+      String(afterWindow)
+    );
   });
 
   test("survives a client process restart against the same Redis REST server", async () => {
@@ -282,5 +291,171 @@ describe("Redis REST contact rate limiter", () => {
 
     process.env.UPSTASH_REDIS_REST_URL = mock.url;
     process.env.UPSTASH_REDIS_REST_TOKEN = mock.token;
+  });
+});
+
+describe("rate limiter degradation and contact hardening", () => {
+  const originalEnv = snapshotEnv();
+
+  after(() => {
+    restoreEnv(originalEnv);
+  });
+
+  test("prefers x-vercel-forwarded-for, then x-real-ip, then x-forwarded-for", () => {
+    const vercelRequest = new Request("http://localhost/api/contact", {
+      headers: {
+        "x-vercel-forwarded-for": "198.51.100.80, 10.0.0.1",
+        "x-real-ip": "198.51.100.81",
+        "x-forwarded-for": "198.51.100.82",
+      },
+    });
+    assert.equal(getClientIp(vercelRequest), "198.51.100.80");
+
+    const realIpRequest = new Request("http://localhost/api/contact", {
+      headers: {
+        "x-real-ip": "198.51.100.81",
+        "x-forwarded-for": "198.51.100.82",
+      },
+    });
+    assert.equal(getClientIp(realIpRequest), "198.51.100.81");
+  });
+
+  test("treats contactRef as the honeypot field", () => {
+    assert.equal(isHoneypotTriggered({ contactRef: "bot-filled" }), true);
+    assert.equal(isHoneypotTriggered({ contactRef: "" }), false);
+  });
+
+  test("falls back to in-memory limiting when the disk store is read-only", async () => {
+    const storeDir = await mkdtemp(path.join(os.tmpdir(), "contact-rate-limit-ro-"));
+    const storePath = path.join(storeDir, "store.json");
+    clearRedisEnv();
+    process.env.CONTACT_RATE_LIMIT_STORE_PATH = storePath;
+    await resetRateLimitStore();
+    await chmod(storeDir, 0o555);
+
+    try {
+      const ip = "198.51.100.90";
+      const statuses: number[] = [];
+      for (let index = 0; index < CONTACT_RATE_LIMIT.maxRequests; index += 1) {
+        const response = await postContact(ip);
+        statuses.push(response.status);
+      }
+      assert.deepEqual(statuses, [400, 400, 400, 400, 400]);
+      const limited = await postContact(ip);
+      assert.equal(limited.status, 429);
+    } finally {
+      await chmod(storeDir, 0o755);
+      await rm(storeDir, { recursive: true, force: true });
+    }
+  });
+
+  test("quarantines a corrupt JSON store without returning 500", async () => {
+    const storeDir = await mkdtemp(path.join(os.tmpdir(), "contact-rate-limit-corrupt-"));
+    const storePath = path.join(storeDir, "store.json");
+    clearRedisEnv();
+    process.env.CONTACT_RATE_LIMIT_STORE_PATH = storePath;
+    await writeFile(storePath, "{not-json", "utf8");
+
+    try {
+      const response = await postContact("198.51.100.91");
+      assert.equal(response.status, 400);
+      const stored = JSON.parse(await readFile(storePath, "utf8")) as Record<
+        string,
+        number[]
+      >;
+      assert.equal(typeof stored, "object");
+      const files = await readdir(storeDir);
+      assert.equal(
+        files.some((file) => file.startsWith("store.json.corrupt.")),
+        true
+      );
+    } finally {
+      await rm(storeDir, { recursive: true, force: true });
+    }
+  });
+
+  test("falls back to in-memory limiting when Redis returns 401", async () => {
+    const server = createServer((_request, response) => {
+      response.writeHead(401, { "Content-Type": "application/json" });
+      response.end(JSON.stringify({ error: "Unauthorized" }));
+    });
+    await new Promise<void>((resolve) => {
+      server.listen(0, "127.0.0.1", () => resolve());
+    });
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+
+    process.env.UPSTASH_REDIS_REST_URL = `http://127.0.0.1:${address.port}`;
+    process.env.UPSTASH_REDIS_REST_TOKEN = "bad-token";
+    delete process.env.KV_REST_API_URL;
+    delete process.env.KV_REST_API_TOKEN;
+    await resetRateLimitStore();
+
+    try {
+      const ip = "203.0.113.90";
+      const statuses: number[] = [];
+      for (let index = 0; index < CONTACT_RATE_LIMIT.maxRequests; index += 1) {
+        const response = await postContact(ip);
+        statuses.push(response.status);
+      }
+      assert.deepEqual(statuses, [400, 400, 400, 400, 400]);
+      const limited = await postContact(ip);
+      assert.equal(limited.status, 429);
+    } finally {
+      server.closeAllConnections();
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => {
+          if (error) {
+            reject(error);
+            return;
+          }
+          resolve();
+        });
+      });
+    }
+  });
+
+  test("falls back to in-memory limiting when Redis times out", { timeout: 30000 }, async () => {
+    const server = createServer((_request, response) => {
+      setTimeout(() => {
+        response.writeHead(200, { "Content-Type": "application/json" });
+        response.end(JSON.stringify({ result: 0 }));
+      }, 4000);
+    });
+    await new Promise<void>((resolve) => {
+      server.listen(0, "127.0.0.1", () => resolve());
+    });
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+
+    process.env.UPSTASH_REDIS_REST_URL = `http://127.0.0.1:${address.port}`;
+    process.env.UPSTASH_REDIS_REST_TOKEN = "timeout-token";
+    delete process.env.KV_REST_API_URL;
+    delete process.env.KV_REST_API_TOKEN;
+    await resetRateLimitStore();
+
+    try {
+      const ip = "203.0.113.91";
+      const first = await postContact(ip);
+      assert.equal(first.status, 400);
+      const statuses = [first.status];
+      for (let index = 1; index < CONTACT_RATE_LIMIT.maxRequests; index += 1) {
+        statuses.push((await postContact(ip)).status);
+      }
+      assert.deepEqual(statuses, [400, 400, 400, 400, 400]);
+      const limited = await postContact(ip);
+      assert.equal(limited.status, 429);
+    } finally {
+      server.closeAllConnections();
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => {
+          if (error) {
+            reject(error);
+            return;
+          }
+          resolve();
+        });
+      });
+    }
   });
 });

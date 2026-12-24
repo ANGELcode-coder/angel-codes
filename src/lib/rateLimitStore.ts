@@ -1,7 +1,10 @@
+import { createHash } from "node:crypto";
 import { mkdir, open, readFile, rename, unlink, writeFile } from "node:fs/promises";
+import os from "node:os";
 import path from "node:path";
 
 export const CONTACT_RATE_LIMIT_KEY_PREFIX = "contact:rl:";
+export const REDIS_REST_TIMEOUT_MS = 2500;
 
 const LOCK_STALE_MS = 10_000;
 const LOCK_RETRY_MS = 15;
@@ -61,6 +64,9 @@ redis.call('SET', key, table.concat(recent, ','), 'PX', math.floor(windowMs))
 return 0
 `.trim();
 
+const memoryHits = new Map<string, number[]>();
+const warnedPartialPairs = new Set<string>();
+
 let fileMutex: Promise<void> = Promise.resolve();
 
 function sleep(ms: number): Promise<void> {
@@ -78,8 +84,12 @@ function withFileMutex<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
+export function hashRateLimitKey(value: string): string {
+  return createHash("sha256").update(value).digest("hex");
+}
+
 export function getDefaultRateLimitStorePath(): string {
-  return path.join(process.cwd(), ".data", "contact-rate-limit.json");
+  return path.join(os.tmpdir(), "angel-codes-contact-rate-limit.json");
 }
 
 export function getRateLimitStorePath(): string {
@@ -93,15 +103,38 @@ export function getRateLimitStorePath(): string {
   return path.join(/* turbopackIgnore: true */ process.cwd(), configured);
 }
 
+function warnPartialRedisPair(
+  label: string,
+  url: string | undefined,
+  token: string | undefined
+): void {
+  if (Boolean(url) === Boolean(token)) {
+    return;
+  }
+
+  const message = url
+    ? `${label} URL is set without a token`
+    : `${label} token is set without a URL`;
+  if (warnedPartialPairs.has(message)) {
+    return;
+  }
+  warnedPartialPairs.add(message);
+  console.warn(
+    `Contact rate limiter: ${message}. Falling back to the disk store until both values are configured.`
+  );
+}
+
 export function getRedisRestConfig(): RedisRestConfig | null {
   const upstashUrl = process.env.UPSTASH_REDIS_REST_URL?.trim();
   const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  warnPartialRedisPair("Upstash Redis REST", upstashUrl, upstashToken);
   if (upstashUrl && upstashToken) {
     return { url: upstashUrl, token: upstashToken };
   }
 
   const kvUrl = process.env.KV_REST_API_URL?.trim();
   const kvToken = process.env.KV_REST_API_TOKEN?.trim();
+  warnPartialRedisPair("Vercel KV REST", kvUrl, kvToken);
   if (kvUrl && kvToken) {
     return { url: kvUrl, token: kvToken };
   }
@@ -109,27 +142,74 @@ export function getRedisRestConfig(): RedisRestConfig | null {
   return null;
 }
 
+function pruneTimestamps(
+  timestamps: number[],
+  now: number,
+  windowMs: number
+): number[] {
+  const windowStart = now - windowMs;
+  return timestamps.filter(
+    (timestamp) => typeof timestamp === "number" && timestamp > windowStart
+  );
+}
+
 function pruneFileStore(
   data: FileStoreData,
   now: number,
   windowMs: number
 ): FileStoreData {
-  const windowStart = now - windowMs;
   const next: FileStoreData = {};
 
   for (const [ip, timestamps] of Object.entries(data)) {
     if (!Array.isArray(timestamps)) {
       continue;
     }
-    const recent = timestamps.filter(
-      (timestamp) => typeof timestamp === "number" && timestamp > windowStart
-    );
+    const recent = pruneTimestamps(timestamps, now, windowMs);
     if (recent.length > 0) {
       next[ip] = recent;
     }
   }
 
   return next;
+}
+
+function consumeMemoryRateLimit({
+  ip,
+  now,
+  windowMs,
+  maxRequests,
+}: RateLimitConsumeInput): boolean {
+  for (const [key, timestamps] of memoryHits.entries()) {
+    const recent = pruneTimestamps(timestamps, now, windowMs);
+    if (recent.length === 0) {
+      memoryHits.delete(key);
+    } else {
+      memoryHits.set(key, recent);
+    }
+  }
+
+  const recent = memoryHits.get(ip) ?? [];
+  if (recent.length >= maxRequests) {
+    memoryHits.set(ip, recent);
+    return true;
+  }
+
+  recent.push(now);
+  memoryHits.set(ip, recent);
+  return false;
+}
+
+async function quarantineCorruptStore(filePath: string): Promise<void> {
+  const quarantinePath = `${filePath}.corrupt.${Date.now()}`;
+  try {
+    await rename(filePath, quarantinePath);
+  } catch {
+    try {
+      await writeFile(filePath, "{}\n", "utf8");
+    } catch {
+      // The caller will fall back to memory if the store stays unwritable.
+    }
+  }
 }
 
 async function readFileStore(filePath: string): Promise<FileStoreData> {
@@ -140,11 +220,22 @@ async function readFileStore(filePath: string): Promise<FileStoreData> {
     }
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error("Rate limit store file is invalid");
+      console.warn(
+        `Contact rate limiter: store file ${filePath} is invalid. Quarantining it and starting from an empty store.`
+      );
+      await quarantineCorruptStore(filePath);
+      return {};
     }
     return parsed as FileStoreData;
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return {};
+    }
+    if (error instanceof SyntaxError) {
+      console.warn(
+        `Contact rate limiter: store file ${filePath} contains corrupt JSON. Quarantining it and starting from an empty store.`
+      );
+      await quarantineCorruptStore(filePath);
       return {};
     }
     throw error;
@@ -261,6 +352,7 @@ async function redisRestRequest(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(REDIS_REST_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -353,12 +445,40 @@ export function createRateLimitStore(): RateLimitStore {
   return createFileRateLimitStore();
 }
 
+function withHashedKey(input: RateLimitConsumeInput): RateLimitConsumeInput {
+  return {
+    ...input,
+    ip: hashRateLimitKey(input.ip),
+  };
+}
+
 export async function consumeRateLimit(
   input: RateLimitConsumeInput
 ): Promise<boolean> {
-  return createRateLimitStore().consume(input);
+  const hashedInput = withHashedKey(input);
+  try {
+    return await createRateLimitStore().consume(hashedInput);
+  } catch (error) {
+    console.warn(
+      "Contact rate limiter store failed; falling back to the in-memory limiter.",
+      error
+    );
+    return consumeMemoryRateLimit(hashedInput);
+  }
 }
 
 export async function resetPersistentRateLimitStore(): Promise<void> {
-  await createRateLimitStore().reset();
+  memoryHits.clear();
+  try {
+    await createRateLimitStore().reset();
+  } catch (error) {
+    console.warn(
+      "Contact rate limiter store reset failed; cleared the in-memory limiter only.",
+      error
+    );
+  }
+}
+
+export function resetMemoryRateLimitStore(): void {
+  memoryHits.clear();
 }

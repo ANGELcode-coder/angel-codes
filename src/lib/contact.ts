@@ -71,7 +71,11 @@ export function isHoneypotTriggered(body: unknown): boolean {
     return false;
   }
   const payload = body as Record<string, unknown>;
-  return isHoneypotFilled(payload.website) || isHoneypotFilled(payload.company);
+  return (
+    isHoneypotFilled(payload.contactRef) ||
+    isHoneypotFilled(payload.website) ||
+    isHoneypotFilled(payload.company)
+  );
 }
 
 export function validateContactPayload(body: unknown): ContactValidationResult {
@@ -119,18 +123,30 @@ export function validateContactPayload(body: unknown): ContactValidationResult {
   };
 }
 
+function firstForwardedIp(value: string | null): string | null {
+  if (!value) {
+    return null;
+  }
+  const first = value.split(",")[0]?.trim();
+  return first || null;
+}
+
 export function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) {
-      return first;
-    }
+  const vercelForwarded = firstForwardedIp(
+    request.headers.get("x-vercel-forwarded-for")
+  );
+  if (vercelForwarded) {
+    return vercelForwarded;
   }
 
   const realIp = request.headers.get("x-real-ip")?.trim();
   if (realIp) {
     return realIp;
+  }
+
+  const forwarded = firstForwardedIp(request.headers.get("x-forwarded-for"));
+  if (forwarded) {
+    return forwarded;
   }
 
   return "unknown";

@@ -25,7 +25,7 @@ export function Contact() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
       subject: (form.elements.namedItem("subject") as HTMLInputElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
-      website: (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "",
+      contactRef: (form.elements.namedItem("contactRef") as HTMLInputElement | null)?.value ?? "",
     };
 
     try {
@@ -165,13 +165,14 @@ export function Contact() {
                   aria-hidden="true"
                   className="absolute -left-[10000px] h-px w-px overflow-hidden"
                 >
-                  <label htmlFor="website">Website</label>
+                  <label htmlFor="contactRef">Contact reference</label>
                   <input
-                    id="website"
-                    name="website"
+                    id="contactRef"
+                    name="contactRef"
                     type="text"
                     tabIndex={-1}
-                    autoComplete="off"
+                    autoComplete="new-password"
+                    aria-hidden="true"
                     defaultValue=""
                   />
                 </div>
