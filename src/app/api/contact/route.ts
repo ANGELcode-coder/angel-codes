@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import nodemailer from "nodemailer";
 import {
   buildContactEmailHtml,
   getClientIp,
@@ -8,6 +7,13 @@ import {
   stripHeaderBreaks,
   validateContactPayload,
 } from "@/lib/contact";
+import {
+  createGmailTransporter,
+  getContactMailConfig,
+  getSafeMailErrorDiagnostics,
+} from "@/lib/mailer";
+
+export const runtime = "nodejs";
 
 export async function POST(request: Request) {
   try {
@@ -52,25 +58,46 @@ export async function POST(request: Request) {
     const safeSubject = stripHeaderBreaks(subject);
     const safeFromName = stripHeaderBreaks(name).replace(/["\\]/g, "");
 
-    const transporter = nodemailer.createTransport({
-      service: "gmail",
-      auth: {
-        user: process.env.GMAIL_USER,
-        pass: process.env.GMAIL_APP_PASSWORD,
-      },
-    });
+    const mailConfig = getContactMailConfig();
+    if (!mailConfig.ok) {
+      console.error(
+        `Contact form mail is not configured. Missing environment variable(s): ${mailConfig.missing.join(", ")}.`
+      );
+      return NextResponse.json(
+        {
+          error:
+            "Contact form is temporarily unavailable. Please email me directly.",
+        },
+        { status: 503 }
+      );
+    }
 
-    await transporter.sendMail({
-      from: `"${safeFromName}" <${process.env.GMAIL_USER}>`,
-      replyTo: safeReplyTo,
-      to: process.env.CONTACT_EMAIL || "ngohangelzee@gmail.com",
-      subject: `Portfolio Contact: ${safeSubject}`,
-      html: buildContactEmailHtml({ name, email, subject, message }),
-    });
+    try {
+      const transporter = createGmailTransporter(mailConfig.config);
+      await transporter.sendMail({
+        from: `"${safeFromName}" <${mailConfig.config.user}>`,
+        replyTo: safeReplyTo,
+        to: mailConfig.config.to,
+        subject: `Portfolio Contact: ${safeSubject}`,
+        html: buildContactEmailHtml({ name, email, subject, message }),
+      });
+    } catch (error) {
+      console.error(
+        "Contact form mail send failed.",
+        getSafeMailErrorDiagnostics(error)
+      );
+      return NextResponse.json(
+        { error: "Failed to send message. Please try again later." },
+        { status: 500 }
+      );
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("Contact form error:", error);
+    console.error(
+      "Contact form error:",
+      getSafeMailErrorDiagnostics(error)
+    );
     return NextResponse.json(
       { error: "Failed to send message. Please try again later." },
       { status: 500 }
