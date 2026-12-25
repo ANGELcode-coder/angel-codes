@@ -10,8 +10,8 @@ function CameraRig({ variant }: { variant: "hero" | "companion" }) {
   const hero = variant === "hero";
 
   useFrame(() => {
-    camera.position.set(hero ? 0.02 : 0.06, hero ? 1.04 : 0.96, hero ? 3.35 : 3.2);
-    camera.lookAt(0, hero ? 0.9 : 0.88, 0);
+    camera.position.set(hero ? 0.02 : 0.06, hero ? 1.02 : 0.96, hero ? 3.55 : 3.2);
+    camera.lookAt(0, hero ? 0.88 : 0.88, 0);
   });
 
   return null;
@@ -33,7 +33,7 @@ export default function CharacterCanvas({
       dpr={[1, 1.6]}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       camera={{
-        position: hero ? [0.02, 1.04, 3.35] : [0.06, 0.96, 3.2],
+        position: hero ? [0.02, 1.02, 3.55] : [0.06, 0.96, 3.2],
         fov: hero ? 34 : 32,
       }}
       shadows

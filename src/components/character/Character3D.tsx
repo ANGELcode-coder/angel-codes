@@ -6,9 +6,14 @@ import { CharacterFallback } from "@/components/character/CharacterFallback";
 import type { CharacterViewProps } from "@/components/character/characterTypes";
 import { cn } from "@/lib/utils";
 
-const CharacterCanvas = dynamic(() => import("@/components/character/CharacterCanvas"), {
+const HeroCanvas = dynamic(() => import("@/components/character/CharacterCanvas"), {
   ssr: false,
-  loading: () => <div className="h-full w-full" />,
+  loading: () => <CharacterFallback variant="hero" pose="walk" />,
+});
+
+const CompanionCanvas = dynamic(() => import("@/components/character/CharacterCanvas"), {
+  ssr: false,
+  loading: () => <CharacterFallback variant="companion" pose="walk" />,
 });
 
 function detectWebGL() {
@@ -44,6 +49,7 @@ export function Character3D({
     getWebGLSnapshot,
     getServerWebGLSnapshot
   );
+  const CanvasView = variant === "companion" ? CompanionCanvas : HeroCanvas;
 
   return (
     <div
@@ -54,7 +60,7 @@ export function Character3D({
       )}
     >
       {webgl ? (
-        <CharacterCanvas variant={variant} {...props} />
+        <CanvasView variant={variant} {...props} />
       ) : (
         <CharacterFallback variant={variant} {...props} />
       )}

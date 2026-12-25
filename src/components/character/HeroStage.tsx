@@ -101,7 +101,7 @@ export function HeroStage() {
   return (
     <div className="w-full">
       <div
-        className="relative mb-6 h-[400px] overflow-hidden rounded-[1.75rem] border border-border bg-card/70 sm:h-[480px]"
+        className="relative mb-3 h-[292px] overflow-hidden rounded-[1.75rem] border border-border bg-card/70 sm:h-[320px]"
         data-pose={displayPose}
         data-cue={displayCue}
       >
