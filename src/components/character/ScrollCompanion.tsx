@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DeveloperCharacter } from "@/components/character/DeveloperCharacter";
+import { Character3D } from "@/components/character/Character3D";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 export function ScrollCompanion() {
@@ -39,7 +39,7 @@ export function ScrollCompanion() {
     : reducedMotion
       ? "6.5rem"
       : `calc(5.25rem + ${progress * 58}vh)`;
-  const strideDeg = reducedMotion ? 0 : Math.sin(progress * Math.PI * 18) * 18;
+  const stride = reducedMotion ? 0 : Math.sin(progress * Math.PI * 18);
 
   return (
     <div
@@ -51,13 +51,16 @@ export function ScrollCompanion() {
       }}
       aria-hidden="true"
     >
-      <DeveloperCharacter
-        size="companion"
-        pose={reducedMotion ? "stand" : "walk"}
-        walking={false}
-        scrollWalk={!reducedMotion}
-        strideDeg={strideDeg}
-      />
+      {visible && (
+        <Character3D
+          variant="companion"
+          pose={reducedMotion ? "stand" : "walk"}
+          walking={!reducedMotion}
+          cue="welcome"
+          stride={stride}
+          reducedMotion={reducedMotion}
+        />
+      )}
     </div>
   );
 }

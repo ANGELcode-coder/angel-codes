@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import { DeveloperCharacter, type CharacterPose } from "@/components/character/DeveloperCharacter";
+import { Character3D } from "@/components/character/Character3D";
+import type { CharacterPose, StageCue } from "@/components/character/characterTypes";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { personalInfo } from "@/lib/data";
 
@@ -27,18 +28,18 @@ const INTRO_WORDS = [
 
 export function HeroStage() {
   const reducedMotion = usePrefersReducedMotion();
-  const stageRef = useRef<HTMLDivElement>(null);
-  const walkerRef = useRef<HTMLDivElement>(null);
   const helloRef = useRef<HTMLParagraphElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
   const wordsRef = useRef<HTMLSpanElement[]>([]);
   const [pose, setPose] = useState<CharacterPose>("walk");
   const [walking, setWalking] = useState(true);
   const [showChair, setShowChair] = useState(false);
+  const [cue, setCue] = useState<StageCue>("enter");
 
   const displayPose = reducedMotion ? "welcome" : pose;
   const displayWalking = reducedMotion ? false : walking;
   const displayChair = reducedMotion ? true : showChair;
+  const displayCue = reducedMotion ? "welcome" : cue;
 
   useEffect(() => {
     if (reducedMotion) {
@@ -46,84 +47,76 @@ export function HeroStage() {
         autoAlpha: 1,
         y: 0,
       });
-      const stage = stageRef.current;
-      const walker = walkerRef.current;
-      if (stage && walker) {
-        const travel = Math.max(stage.clientWidth - walker.clientWidth - 24, 80);
-        gsap.set(walker, { x: Math.max(travel * 0.5, 12), y: 28 });
-      }
       return;
     }
 
-    const stage = stageRef.current;
-    const walker = walkerRef.current;
-    if (!stage || !walker) return;
+    gsap.set([helloRef.current, nameRef.current], { autoAlpha: 0, y: 12 });
+    gsap.set(wordsRef.current, { autoAlpha: 0, y: 8 });
 
-    const ctx = gsap.context(() => {
-      const travel = Math.max(stage.clientWidth - walker.clientWidth - 24, 80);
-      gsap.set(walker, { x: 0, y: 0 });
-      gsap.set([helloRef.current, nameRef.current], { autoAlpha: 0, y: 12 });
-      gsap.set(wordsRef.current, { autoAlpha: 0, y: 8 });
+    const timeline = gsap.timeline({ defaults: { ease: "power2.out" } });
 
-      const timeline = gsap.timeline({ defaults: { ease: "power2.out" } });
+    timeline
+      .add(() => {
+        setCue("enter");
+        setWalking(true);
+        setPose("walk");
+      })
+      .to({}, { duration: 2.4 })
+      .add(() => {
+        setWalking(false);
+        setPose("stand");
+        setCue("greet");
+      })
+      .to(helloRef.current, { autoAlpha: 1, y: 0, duration: 0.4 })
+      .to(nameRef.current, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.15")
+      .add(() => {
+        setWalking(true);
+        setPose("walk");
+        setCue("toChair");
+      })
+      .to({}, { duration: 1.35 })
+      .add(() => {
+        setWalking(false);
+        setShowChair(true);
+        setPose("sit");
+        setCue("settle");
+      })
+      .to({}, { duration: 0.45 })
+      .add(() => {
+        setPose("welcome");
+        setCue("welcome");
+      })
+      .to(wordsRef.current, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.28,
+        stagger: 0.08,
+      });
 
-      timeline
-        .to(walker, {
-          x: travel,
-          duration: 2.2,
-          ease: "none",
-        })
-        .add(() => {
-          setWalking(false);
-          setPose("stand");
-        })
-        .to(helloRef.current, { autoAlpha: 1, y: 0, duration: 0.4 })
-        .to(nameRef.current, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.15")
-        .add(() => {
-          setWalking(true);
-          setPose("walk");
-        })
-        .to(walker, {
-          x: Math.max(travel * 0.58, 24),
-          y: 28,
-          duration: 1.15,
-          ease: "power1.inOut",
-        })
-        .add(() => {
-          setWalking(false);
-          setShowChair(true);
-          setPose("sit");
-        })
-        .to(walker, { y: 28, duration: 0.35, ease: "power2.out" })
-        .add(() => setPose("welcome"))
-        .to(wordsRef.current, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.28,
-          stagger: 0.08,
-        });
-    }, stage);
-
-    return () => ctx.revert();
+    return () => {
+      timeline.kill();
+    };
   }, [reducedMotion]);
 
   return (
     <div className="w-full">
       <div
-        ref={stageRef}
-        className="relative mb-6 h-[230px] overflow-hidden rounded-[1.75rem] border border-border bg-card/70 sm:h-[270px]"
+        className="relative mb-6 h-[400px] overflow-hidden rounded-[1.75rem] border border-border bg-card/70 sm:h-[480px]"
+        data-pose={displayPose}
+        data-cue={displayCue}
       >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary/10 to-transparent"
         />
-        <div ref={walkerRef} className="absolute bottom-4 left-3">
-          <DeveloperCharacter
-            pose={displayPose}
-            walking={displayWalking}
-            showChair={displayChair}
-          />
-        </div>
+        <Character3D
+          variant="hero"
+          pose={displayPose}
+          walking={displayWalking}
+          showChair={displayChair}
+          cue={displayCue}
+          reducedMotion={reducedMotion}
+        />
       </div>
 
       <p ref={helloRef} className="text-sm font-light tracking-[0.18em] uppercase text-accent mb-3">
