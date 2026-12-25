@@ -72,7 +72,7 @@ export const projects: Project[] = [
     repo: "https://github.com/ANGELcode-coder/RefugeeID",
     lessonsLearned:
       "Designing identity as a set of signed claims rather than a database row is what makes revocation, selective disclosure and offline use tractable.",
-    screenshots: ["/projects/did-wallet-1.jpg", "/projects/did-wallet-2.jpg"],
+    screenshots: ["/projects/refugeeid-1.png"],
     year: "2026",
   },
   {
@@ -110,7 +110,7 @@ export const projects: Project[] = [
     repo: "https://github.com/ANGELcode-coder/rentalsol",
     lessonsLearned:
       "Writing the SRS and API contract before the first component forced scope decisions that a feature-first approach would have deferred too late.",
-    screenshots: ["/projects/rental-1.png"],
+    screenshots: ["/projects/rentalsol-1.png"],
     year: "2026",
   },
   {
@@ -137,7 +137,7 @@ export const projects: Project[] = [
     technologies: ["Java", "Spring Boot", "MySQL", "Git", "REST APIs"],
     lessonsLearned:
       "Enterprise banking software is mostly about auditability and access control, the interesting logic is a smaller part of the work than the discipline around it.",
-    screenshots: ["/projects/nfc-loan-1.jpg"],
+    screenshots: ["/projects/nfc-loan-preview.png"],
     year: "2025",
   },
   {
@@ -159,7 +159,7 @@ export const projects: Project[] = [
       "Database-backed records",
     ],
     technologies: ["React", "Spring Boot", "MySQL", "Docker", "REST APIs"],
-    screenshots: ["/projects/incubator-1.png"],
+    screenshots: ["/projects/incubator-preview.png", "/projects/incubator-1.png"],
     year: "2025",
   },
   {
@@ -184,7 +184,7 @@ export const projects: Project[] = [
     repo: "https://github.com/ANGELcode-coder/nextjs-dashboard",
     lessonsLearned:
       "Server components change where you put data access and loading state, moving a query into a server component removed most of the client fetching code.",
-    screenshots: ["/projects/dashboard-1.png"],
+    screenshots: ["/projects/dashboard-preview.png"],
     year: "2024",
   },
 
@@ -218,6 +218,7 @@ export const projects: Project[] = [
     ],
     lessonsLearned:
       "Modelling ledger invariants and making payment handling idempotent is where most of the real design work sits.",
+    screenshots: ["/projects/afrilink-pay-1.png"],
     year: "2026",
   },
   {
@@ -241,6 +242,7 @@ export const projects: Project[] = [
     ],
     technologies: ["Next.js", "TypeScript", "REST APIs", "PostgreSQL"],
     repo: "https://github.com/ANGELcode-coder/ILLUNEX",
+    screenshots: ["/projects/illunex-1.png"],
     year: "2026",
   },
   {
@@ -262,6 +264,7 @@ export const projects: Project[] = [
       "Minimal, glanceable results UI",
     ],
     technologies: ["Python", "Open-weight models", "Computer Vision", "Edge inference"],
+    screenshots: ["/projects/naturelens-1.png"],
     year: "2026",
   },
   {
@@ -291,6 +294,7 @@ export const projects: Project[] = [
       "JWT",
       "REST APIs",
     ],
+    screenshots: ["/projects/task-manager-1.png"],
     year: "2026",
   },
   {
@@ -335,7 +339,7 @@ export const projects: Project[] = [
     ],
     technologies: ["React Native", "JavaScript"],
     repo: "https://github.com/ANGELcode-coder/Pharmacy",
-    screenshots: ["/projects/pharmacy-1.jpg"],
+    screenshots: ["/projects/pharmacy-preview.png"],
     year: "2026",
   },
 
@@ -358,6 +362,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion", "jsPDF"],
     repo: "https://github.com/ANGELcode-coder/angel-codes",
     live: "https://angel-codes-portfolio.vercel.app",
+    screenshots: ["/projects/portfolio-1.png"],
     year: "2026",
   },
 ];
@@ -372,6 +377,7 @@ export const archivedProjects = [
       "A PHP/MySQL rental management system from my earlier PHP period. Educational in scope; the repository vendors a third-party mailer library, which I would clean up before treating it as production code.",
     technologies: ["PHP", "MySQL", "PHPMailer"],
     repo: "https://github.com/ANGELcode-coder/house_rental",
+    screenshot: "/projects/house-rental-1.png",
     year: "2025",
   },
   {
@@ -380,6 +386,7 @@ export const archivedProjects = [
       "Architecture documentation and design artefacts for a virtual-card payment system, written analysis and reference material rather than shipped software.",
     technologies: ["System Design", "Payments Architecture"],
     repo: "https://github.com/ANGELcode-coder/architectureVC",
+    screenshot: "/projects/architecture-vc-1.png",
     year: "2025",
   },
 ] as const;

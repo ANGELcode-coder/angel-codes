@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { ThemeProvider } from "next-themes";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { scrollToSection } from "@/lib/scroll";
 
 const sectionIds = [
   "home",
@@ -33,7 +34,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           return rect.top >= 0 && rect.top < window.innerHeight / 2;
         });
         const next = Math.min(current + 1, sectionIds.length - 1);
-        document.getElementById(sectionIds[next])?.scrollIntoView({ behavior: "smooth" });
+        scrollToSection(sectionIds[next]);
       }
 
       if (e.key === "k" || e.key === "K") {
@@ -44,7 +45,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           return rect.top >= 0 && rect.top < window.innerHeight / 2;
         });
         const prev = Math.max(current - 1, 0);
-        document.getElementById(sectionIds[prev])?.scrollIntoView({ behavior: "smooth" });
+        scrollToSection(sectionIds[prev]);
       }
     }
 

@@ -1,13 +1,11 @@
 "use client";
 
 import { ArrowRight, Download } from "lucide-react";
+import { scrollToSection } from "@/lib/scroll";
 
 export function HeroActions() {
   const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top, behavior: "smooth" });
+    scrollToSection(id);
   };
 
   return (

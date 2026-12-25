@@ -2,6 +2,8 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { personalInfo, navLinks } from "@/lib/data";
+import { BrandMark } from "@/components/layout/BrandMark";
+import { scrollToSection } from "@/lib/scroll";
 
 export function Footer() {
   const pathname = usePathname();
@@ -12,11 +14,7 @@ export function Footer() {
       router.push(`/${href}`);
       return;
     }
-    const id = href.replace("#", "");
-    const el = document.getElementById(id);
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 80;
-    window.scrollTo({ top, behavior: "smooth" });
+    scrollToSection(href.replace("#", ""));
   };
 
   return (
@@ -24,9 +22,9 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           <div>
-            <h3 className="text-xl font-heading font-semibold text-foreground mb-4">
-              Angel Codes
-            </h3>
+            <div className="mb-4">
+              <BrandMark />
+            </div>
             <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
               {personalInfo.tagline}
             </p>
@@ -72,9 +70,6 @@ export function Footer() {
         <div className="mt-12 pt-6 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
           <p className="text-sm text-muted-foreground">
             &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Built with Next.js · TypeScript · Tailwind
           </p>
         </div>
       </div>

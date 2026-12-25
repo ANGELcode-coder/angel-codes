@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Fingerprint, Monitor, ArrowUpRight } from "lucide-react";
+import { Monitor, ArrowUpRight } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -65,6 +66,42 @@ function StatusPill({ status }: { status: ProjectStatus }) {
   );
 }
 
+function ProjectPreview({
+  src,
+  alt,
+  sizes,
+  priority = false,
+  className,
+}: {
+  src?: string;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative aspect-video overflow-hidden rounded-xl border border-border bg-muted",
+        className
+      )}
+    >
+      {src ? (
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-muted to-accent/10" />
+      )}
+    </div>
+  );
+}
+
 function ProjectLinks({
   project,
   onOpenDemo,
@@ -110,12 +147,19 @@ function ProjectCard({
 }) {
   return (
     <motion.article
-      className="card-lift group p-6 h-full flex flex-col rounded-xl bg-card border border-border"
+      className="card-lift group overflow-hidden h-full flex flex-col rounded-xl bg-card border border-border"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ delay: index * 0.04, duration: 0.4 }}
     >
+      <ProjectPreview
+        src={project.screenshots?.[0]}
+        alt={`${project.title} preview`}
+        sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw"
+        className="rounded-none border-0 border-b"
+      />
+      <div className="flex flex-1 flex-col p-6">
       <div className="flex items-start justify-between gap-3 mb-3">
         <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
           {project.title}
@@ -146,6 +190,7 @@ function ProjectCard({
       </div>
 
       <ProjectLinks project={project} onOpenDemo={onOpenDemo} />
+      </div>
     </motion.article>
   );
 }
@@ -159,23 +204,19 @@ function FeaturedProject({
 }) {
   return (
     <motion.div
-      className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start rounded-2xl border border-border bg-card p-6 md:p-8"
+      className="group grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start overflow-hidden rounded-2xl border border-border bg-card p-6 md:p-8"
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.45 }}
     >
-      <div className="min-h-[220px] lg:min-h-[280px] rounded-xl bg-gradient-to-br from-primary/10 via-muted to-accent/10 border border-border flex items-center justify-center overflow-hidden">
-        <div className="text-center px-6">
-          <Fingerprint className="w-12 h-12 text-primary mx-auto mb-3" aria-hidden="true" />
-          <span className="block text-lg font-semibold text-foreground">
-            {project.title}
-          </span>
-          <span className="block mt-2 text-sm text-muted-foreground">
-            {project.technologies.slice(0, 4).join(" · ")}
-          </span>
-        </div>
-      </div>
+      <ProjectPreview
+        src={project.screenshots?.[0]}
+        alt={`${project.title} preview`}
+        sizes="(min-width: 1024px) 46vw, 100vw"
+        priority
+        className="w-full max-w-full"
+      />
 
       <div className="space-y-5">
         <div>
@@ -357,12 +398,19 @@ export function Projects() {
                       href={item.repo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="card-lift group p-5 rounded-xl bg-card border border-border block"
+                      className="card-lift group overflow-hidden rounded-xl bg-card border border-border block"
                       initial={{ opacity: 0, y: 12 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.2 }}
                       transition={{ delay: i * 0.05, duration: 0.35 }}
                     >
+                      <ProjectPreview
+                        src={item.screenshot}
+                        alt={`${item.title} preview`}
+                        sizes="(min-width: 768px) 45vw, 100vw"
+                        className="rounded-none border-0 border-b"
+                      />
+                      <div className="p-5">
                       <div className="flex items-start justify-between gap-3 mb-2">
                         <h4 className="text-sm font-medium text-foreground group-hover:text-primary transition-colors">
                           {item.title}
@@ -376,6 +424,7 @@ export function Projects() {
                         {item.technologies.map((tech) => (
                           <TechBadge key={tech} name={tech} />
                         ))}
+                      </div>
                       </div>
                     </motion.a>
                   ))}

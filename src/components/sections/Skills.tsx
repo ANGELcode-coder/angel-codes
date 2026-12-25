@@ -55,6 +55,29 @@ export function Skills() {
           subtitle="The stack, capabilities, and services I bring to a team"
         />
 
+        <FadeIn className="mb-8" y={12} duration={0.35} amount={0.2}>
+          <div className="rounded-2xl border border-border bg-card px-5 py-5 sm:px-6">
+            <div className="mb-3 flex items-center gap-2">
+              <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-foreground">MERN Stack</h3>
+              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            </div>
+            <p className="mb-4 text-sm text-muted-foreground">
+              MongoDB, Express.js, React, and Node.js for full-stack product work.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {["MERN Stack", "MongoDB", "Express.js", "React", "Node.js"].map((skill) => (
+                <span
+                  key={skill}
+                  className="px-2.5 py-1 rounded-md text-xs text-primary border border-primary/25 bg-primary/10"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        </FadeIn>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-16">
           {skillCategories.map((category, i) => {
             const Icon = SKILL_ICONS[category.icon];

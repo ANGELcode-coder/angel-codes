@@ -10,7 +10,7 @@ The live site is [https://angel-codes-portfolio.vercel.app](https://angel-codes-
 - React 19
 - TypeScript
 - Tailwind CSS 4
-- Framer Motion, GSAP, and Lenis for motion
+- Framer Motion and GSAP for motion
 - Nodemailer for the contact form
 
 ## Local setup

@@ -3,7 +3,7 @@ import { DEV_TO_URL, GITHUB_URL, LINKEDIN_URL } from "./site";
 export const personalInfo = {
   name: "Angel Zee Ngoh",
   tagline:
-    "Full-stack engineer building secure, scalable banking and fintech systems, from REST APIs and databases to production deployments.",
+    "Computer Engineering graduate and full-stack engineer building secure, scalable banking and fintech systems, from REST APIs and databases to production deployments.",
   email: "ngohangelzee@gmail.com",
   phone: "+237 681 286 500",
   location: "Yaoundé, Cameroon",
@@ -29,12 +29,14 @@ export const statistics = [
 ];
 
 export const featuredTech = [
+  { name: "MongoDB", icon: "SiMongodb" },
+  { name: "Express.js", icon: "SiExpress" },
   { name: "React", icon: "SiReact" },
+  { name: "Node.js", icon: "SiNodedotjs" },
   { name: "Next.js", icon: "SiNextdotjs" },
   { name: "TypeScript", icon: "SiTypescript" },
   { name: "Java", icon: "FaJava" },
   { name: "Python", icon: "SiPython" },
-  { name: "Node.js", icon: "SiNodedotjs" },
   { name: "PostgreSQL", icon: "SiPostgresql" },
   { name: "Tailwind", icon: "SiTailwindcss" },
   { name: "Docker", icon: "SiDocker" },
@@ -42,6 +44,13 @@ export const featuredTech = [
   { name: "Vercel", icon: "SiVercel" },
   { name: "React Native", icon: "SiReact" },
 ];
+
+export const mernStack = [
+  { name: "MongoDB", icon: "SiMongodb" },
+  { name: "Express.js", icon: "SiExpress" },
+  { name: "React", icon: "SiReact" },
+  { name: "Node.js", icon: "SiNodedotjs" },
+] as const;
 
 export const skillCategories = [
   {
@@ -59,13 +68,13 @@ export const skillCategories = [
   {
     title: "Backend",
     icon: "server",
-    skills: ["Node.js", "Express", "NestJS", "REST APIs", "JWT Auth", "RBAC", "Python"],
+    skills: ["MERN Stack", "Node.js", "Express.js", "NestJS", "REST APIs", "JWT Auth", "RBAC", "Python"],
     color: "#4F46E5",
   },
   {
     title: "Databases",
     icon: "database",
-    skills: ["PostgreSQL", "MySQL", "Supabase", "MongoDB", "Database Design"],
+    skills: ["MongoDB", "PostgreSQL", "MySQL", "Supabase", "Database Design"],
     color: "#E11D48",
   },
   {
@@ -104,11 +113,11 @@ export const experiences = [
     period: "2025 - Present",
     location: "Yaoundé, Cameroon",
     achievements: [
-      "Develop and support full-stack software solutions spanning frontend interfaces, backend services, databases and APIs",
+      "Develop and support full-stack and MERN software solutions spanning frontend interfaces, backend services, databases and APIs",
       "Work across authentication, application workflows, testing, debugging and technical documentation",
       "Contribute to management platforms, dashboards and internal digital solutions using Git/GitHub and modern tooling",
     ],
-    technologies: ["React", "Next.js", "Node.js", "Express", "NestJS", "PostgreSQL", "Docker"],
+    technologies: ["React", "Next.js", "Node.js", "Express.js", "MongoDB", "NestJS", "PostgreSQL", "Docker"],
   },
   {
     title: "Engineering Intern",
@@ -140,7 +149,7 @@ export const experiences = [
     period: "2025 - 2026",
     location: "Yaoundé, Cameroon",
     achievements: [
-      "Studied software engineering principles, systems design and enterprise application development",
+      "Graduated in Computer Engineering after studying software engineering principles, systems design and enterprise application development",
       "Led student technology initiatives and organised Hackathon 2026 at YIBS (planning, coordination, sponsorship, engagement)",
       "Built academic full-stack projects and competed in hackathons and coding challenges",
     ],
@@ -196,7 +205,7 @@ export const timelineEvents = [
   { year: "2023", event: "Started Computer Software Engineering at YIBS" },
   { year: "2025", event: "Engineering Internship at NFC Bank, banking systems exposure" },
   { year: "2025", event: "Joined Digimark Consulting as Software Developer" },
-  { year: "2026", event: "B.Sc. Software Engineering & 24+ Microsoft certifications" },
+  { year: "2026", event: "Graduated in Computer Engineering, B.Sc. Software Engineering and 24+ Microsoft certifications" },
   { year: "2026", event: "Organised Hackathon 2026 at YIBS" },
   { year: "Future", event: "Building secure fintech products for Africa" },
 ];
