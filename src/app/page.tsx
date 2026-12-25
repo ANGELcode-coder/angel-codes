@@ -15,6 +15,7 @@ import { Accomplishments } from "@/components/sections/Accomplishments";
 import { Blog } from "@/components/sections/Blog";
 import { Resume } from "@/components/sections/Resume";
 import { Contact } from "@/components/sections/Contact";
+import { ScrollCompanion } from "@/components/character/ScrollCompanion";
 
 export const revalidate = 3600;
 
@@ -40,6 +41,7 @@ export default function Home() {
       </main>
       <Footer />
       <BackToTop />
+      <ScrollCompanion />
     </>
   );
 }

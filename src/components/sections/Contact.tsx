@@ -13,11 +13,15 @@ import { FaLinkedin } from "react-icons/fa";
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState(
+    "Failed to send. Please try again or email me directly."
+  );
   const formRef = useRef<HTMLFormElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatus("loading");
+    setErrorMessage("Failed to send. Please try again or email me directly.");
 
     const form = e.currentTarget;
     const data = {
@@ -35,14 +39,23 @@ export function Contact() {
         body: JSON.stringify(data),
       });
 
-      if (!res.ok) throw new Error("Failed to send");
+      const payload = (await res.json().catch(() => null)) as
+        | { error?: string; success?: boolean }
+        | null;
+
+      if (!res.ok) {
+        throw new Error(payload?.error || "Failed to send");
+      }
 
       setStatus("success");
       formRef.current?.reset();
-      setTimeout(() => setStatus("idle"), 6000);
-    } catch {
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : "Failed to send. Please try again or email me directly."
+      );
       setStatus("error");
-      setTimeout(() => setStatus("idle"), 6000);
     }
   };
 
@@ -130,7 +143,10 @@ export function Contact() {
             transition={{ duration: 0.4, delay: 0.05 }}
           >
             {status === "success" ? (
-              <div className="h-full flex items-center justify-center p-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+              <div
+                className="h-full flex items-center justify-center p-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30"
+                role="status"
+              >
                 <div className="text-center">
                   <CircleCheck className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-foreground mb-1">
@@ -139,28 +155,30 @@ export function Contact() {
                   <p className="text-sm text-muted-foreground">
                     Thank you for reaching out. I&apos;ll get back to you soon.
                   </p>
-                </div>
-              </div>
-            ) : status === "error" ? (
-              <div className="h-full flex items-center justify-center p-8 rounded-xl bg-accent/10 border border-accent/30">
-                <div className="text-center">
-                  <AlertCircle className="w-12 h-12 text-accent mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold text-foreground mb-1">
-                    Something went wrong
-                  </h3>
-                  <p className="text-sm text-muted-foreground">
-                    Failed to send. Please try again or email me directly.
-                  </p>
                   <button
                     onClick={() => setStatus("idle")}
                     className="mt-4 text-sm text-primary hover:underline cursor-pointer"
                   >
-                    Try again
+                    Send another message
                   </button>
                 </div>
               </div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-card p-6">
+              <form ref={formRef} onSubmit={handleSubmit} className="relative space-y-4 rounded-xl border border-border bg-card p-6">
+                {status === "error" && (
+                  <div
+                    className="rounded-lg border border-accent/30 bg-accent/10 px-4 py-3"
+                    role="alert"
+                  >
+                    <div className="flex items-start gap-2">
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                      <div>
+                        <p className="text-sm font-medium text-foreground">Something went wrong</p>
+                        <p className="text-sm text-muted-foreground">{errorMessage}</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div
                   aria-hidden="true"
                   className="absolute -left-[10000px] h-px w-px overflow-hidden"

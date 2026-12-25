@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Providers } from "./providers";
-import { ScrollMotion } from "@/components/layout/ScrollMotion";
+import { SiteBackground } from "@/components/layout/SiteBackground";
 import {
   SITE_URL,
   SITE_NAME,
@@ -28,13 +28,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: `${SITE_NAME} | ${AUTHOR_NAME} - Software Engineer & Full-Stack Developer`,
   description:
-    "Software engineer building practical digital products, including full-stack development, fintech and digital financial services, APIs, databases, and open-source tools.",
+    "Computer Engineering graduate and software engineer building practical digital products, including full-stack and MERN development, fintech and digital financial services, APIs, databases, and open-source tools.",
   keywords: [
     "Angel Zee Ngoh",
     "Angel Codes",
     "Software Engineer",
     "Full-Stack Developer",
     "React",
+    "MERN Stack",
+    "MongoDB",
+    "Express.js",
     "TypeScript",
     "Node.js",
     "PostgreSQL",
@@ -108,7 +111,7 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/brand/angel-codes-emblem.png" type="image/png" />
         <link
           rel="alternate"
           type="application/atom+xml"
@@ -121,9 +124,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col antialiased bg-background text-foreground">
-        <Providers>
-          <ScrollMotion>{children}</ScrollMotion>
-        </Providers>
+        <SiteBackground />
+        <div className="relative z-10 flex min-h-screen flex-col">
+          <Providers>{children}</Providers>
+        </div>
       </body>
     </html>
   );
