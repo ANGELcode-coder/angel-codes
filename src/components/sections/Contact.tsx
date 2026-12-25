@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/ui/SectionWrapper";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Input } from "@/components/ui/input";
@@ -12,8 +12,6 @@ import { SiGithub, SiDevdotto } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 
 export function Contact() {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -27,6 +25,7 @@ export function Contact() {
       email: (form.elements.namedItem("email") as HTMLInputElement).value,
       subject: (form.elements.namedItem("subject") as HTMLInputElement).value,
       message: (form.elements.namedItem("message") as HTMLTextAreaElement).value,
+      contactRef: (form.elements.namedItem("contactRef") as HTMLInputElement | null)?.value ?? "",
     };
 
     try {
@@ -48,26 +47,27 @@ export function Contact() {
   };
 
   return (
-    <SectionWrapper id="contact" className="bg-void-2/30">
+    <SectionWrapper id="contact">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          title="Get In Touch"
-          subtitle="Let's build something amazing together"
+          title="Contact"
+          subtitle="Open to full-stack, backend, and fintech opportunities"
         />
 
-        <div ref={ref} className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
           <motion.div
             className="space-y-6"
-            initial={{ opacity: 0, x: -30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4 }}
           >
             <div>
-              <h3 className="text-lg font-heading font-bold text-foreground mb-2">
-                Let&apos;s Talk
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                Let&apos;s talk
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">
-                Have a project in mind or just want to say hi? I&apos;m always open to new opportunities and collaborations.
+                Have a project in mind or a role to discuss? I&apos;m open to new opportunities and collaborations.
               </p>
             </div>
 
@@ -78,20 +78,20 @@ export function Contact() {
                 { icon: MapPin, label: "Location", value: personalInfo.location },
               ].map(({ icon: Icon, label, value, href }) => (
                 <div key={label} className="flex items-center gap-3">
-                  <div className="w-10 h-10 clip-corners-sm bg-neon-pink/10 border border-neon-pink/25 flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-4 h-4 text-neon-pink" />
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="hud-label text-neon-muted">{label}</p>
+                    <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
                     {href ? (
                       <a
                         href={href}
-                        className="text-sm font-mono text-foreground hover:text-neon-pink transition-colors"
+                        className="text-sm text-foreground hover:text-primary transition-colors"
                       >
                         {value}
                       </a>
                     ) : (
-                      <p className="text-sm font-mono text-foreground">{value}</p>
+                      <p className="text-sm text-foreground">{value}</p>
                     )}
                   </div>
                 </div>
@@ -99,7 +99,7 @@ export function Contact() {
             </div>
 
             <div>
-              <p className="hud-label text-neon-muted mb-3">
+              <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground mb-3">
                 Find me on
               </p>
               <div className="flex gap-3">
@@ -108,53 +108,44 @@ export function Contact() {
                   { icon: FaLinkedin, href: personalInfo.social.linkedin, label: "LinkedIn" },
                   { icon: SiDevdotto, href: personalInfo.social.devto, label: "Dev.to" },
                 ].map(({ icon: Icon, href, label }) => (
-                  <motion.a
+                  <a
                     key={label}
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-10 h-10 clip-corners-sm bg-card border border-neon-violet/25 flex items-center justify-center text-neon-muted hover:text-neon-pink hover:border-neon-pink/60 hover:shadow-[0_0_18px_-2px_rgba(255,45,120,0.8)] transition-all duration-300"
-                    whileHover={{ y: -4 }}
-                    whileTap={{ scale: 0.9 }}
+                    className="w-10 h-10 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors"
                     aria-label={label}
                   >
                     <Icon className="w-4 h-4" />
-                  </motion.a>
+                  </a>
                 ))}
               </div>
             </div>
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
           >
             {status === "success" ? (
-              <motion.div
-                className="h-full flex items-center justify-center p-8 clip-corners-sm bg-neon-lime/10 border border-neon-lime/40"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-              >
+              <div className="h-full flex items-center justify-center p-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
                 <div className="text-center">
-                  <CircleCheck className="w-12 h-12 text-neon-lime mx-auto mb-4" />
-                  <h3 className="text-lg font-heading font-bold uppercase tracking-wide text-foreground mb-1">
-                    Message Sent!
+                  <CircleCheck className="w-12 h-12 text-emerald-600 mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-foreground mb-1">
+                    Message sent
                   </h3>
                   <p className="text-sm text-muted-foreground">
                     Thank you for reaching out. I&apos;ll get back to you soon.
                   </p>
                 </div>
-              </motion.div>
+              </div>
             ) : status === "error" ? (
-              <motion.div
-                className="h-full flex items-center justify-center p-8 clip-corners-sm bg-neon-pink/10 border border-neon-pink/40"
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-              >
+              <div className="h-full flex items-center justify-center p-8 rounded-xl bg-accent/10 border border-accent/30">
                 <div className="text-center">
-                  <AlertCircle className="w-12 h-12 text-neon-pink mx-auto mb-4" />
-                  <h3 className="text-lg font-heading font-bold uppercase tracking-wide text-foreground mb-1">
+                  <AlertCircle className="w-12 h-12 text-accent mx-auto mb-4" />
+                  <h3 className="text-lg font-semibold text-foreground mb-1">
                     Something went wrong
                   </h3>
                   <p className="text-sm text-muted-foreground">
@@ -162,14 +153,29 @@ export function Contact() {
                   </p>
                   <button
                     onClick={() => setStatus("idle")}
-                    className="mt-4 text-sm font-mono uppercase tracking-widest text-neon-pink hover:underline cursor-pointer"
+                    className="mt-4 text-sm text-primary hover:underline cursor-pointer"
                   >
                     Try again
                   </button>
                 </div>
-              </motion.div>
+              </div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-border bg-card p-6">
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[10000px] h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="contactRef">Contact reference</label>
+                  <input
+                    id="contactRef"
+                    name="contactRef"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="new-password"
+                    aria-hidden="true"
+                    defaultValue=""
+                  />
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label htmlFor="name" className="text-sm font-medium text-foreground">
@@ -180,7 +186,7 @@ export function Contact() {
                       name="name"
                       placeholder="Your name"
                       required
-                      className="bg-void-3/60 border-neon-violet/25 focus:border-neon-pink"
+                      className="h-10 bg-background"
                     />
                   </div>
                   <div className="space-y-2">
@@ -193,7 +199,7 @@ export function Contact() {
                       type="email"
                       placeholder="your@email.com"
                       required
-                      className="bg-void-3/60 border-neon-violet/25 focus:border-neon-pink"
+                      className="h-10 bg-background"
                     />
                   </div>
                 </div>
@@ -206,7 +212,7 @@ export function Contact() {
                     name="subject"
                     placeholder="What's this about?"
                     required
-                    className="bg-void-3/60 border-neon-violet/25 focus:border-neon-pink"
+                    className="h-10 bg-background"
                   />
                 </div>
                 <div className="space-y-2">
@@ -219,15 +225,13 @@ export function Contact() {
                     placeholder="Tell me about your project or idea..."
                     rows={5}
                     required
-                    className="bg-void-3/60 border-neon-violet/25 focus:border-neon-pink resize-none"
+                    className="bg-background resize-none"
                   />
                 </div>
-                <motion.button
+                <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full clip-corners-sm gap-2 h-12 bg-neon-pink hover:brightness-110 disabled:opacity-50 text-void inline-flex items-center justify-center font-heading font-semibold uppercase tracking-widest cursor-pointer disabled:cursor-not-allowed transition-[filter] glow"
-                  whileHover={{ scale: status === "loading" ? 1 : 1.02 }}
-                  whileTap={{ scale: status === "loading" ? 1 : 0.97 }}
+                  className="w-full gap-2 h-11 rounded-lg bg-primary hover:bg-primary/90 disabled:opacity-50 text-primary-foreground inline-flex items-center justify-center font-medium cursor-pointer disabled:cursor-not-allowed"
                 >
                   {status === "loading" ? (
                     <>
@@ -237,10 +241,10 @@ export function Contact() {
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      Send Message
+                      Send message
                     </>
                   )}
-                </motion.button>
+                </button>
               </form>
             )}
           </motion.div>

@@ -1,16 +1,56 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import {
+  buildContactEmailHtml,
+  getClientIp,
+  isHoneypotTriggered,
+  isRateLimited,
+  stripHeaderBreaks,
+  validateContactPayload,
+} from "@/lib/contact";
 
 export async function POST(request: Request) {
   try {
-    const { name, email, subject, message } = await request.json();
-
-    if (!name || !email || !subject || !message) {
+    let body: unknown;
+    try {
+      body = await request.json();
+    } catch {
       return NextResponse.json(
-        { error: "All fields are required" },
+        { error: "Invalid JSON body" },
         { status: 400 }
       );
     }
+
+    const ip = getClientIp(request);
+    let limited = false;
+    try {
+      limited = await isRateLimited(ip);
+    } catch (error) {
+      console.warn(
+        "Contact rate limiter failed unexpectedly; allowing the request to continue.",
+        error
+      );
+    }
+    if (limited) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        { status: 429 }
+      );
+    }
+
+    if (isHoneypotTriggered(body)) {
+      return NextResponse.json({ success: true });
+    }
+
+    const validation = validateContactPayload(body);
+    if (!validation.ok) {
+      return NextResponse.json({ error: validation.error }, { status: 400 });
+    }
+
+    const { name, email, subject, message } = validation.data;
+    const safeReplyTo = stripHeaderBreaks(email);
+    const safeSubject = stripHeaderBreaks(subject);
+    const safeFromName = stripHeaderBreaks(name).replace(/["\\]/g, "");
 
     const transporter = nodemailer.createTransport({
       service: "gmail",
@@ -21,35 +61,11 @@ export async function POST(request: Request) {
     });
 
     await transporter.sendMail({
-      from: `"${name}" <${process.env.GMAIL_USER}>`,
-      replyTo: email,
+      from: `"${safeFromName}" <${process.env.GMAIL_USER}>`,
+      replyTo: safeReplyTo,
       to: process.env.CONTACT_EMAIL || "ngohangelzee@gmail.com",
-      subject: `Portfolio Contact: ${subject}`,
-      html: `
-        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #ff2d78;">New Portfolio Contact Message</h2>
-          <table style="width: 100%; border-collapse: collapse;">
-            <tr>
-              <td style="padding: 8px 12px; font-weight: bold; color: #374151; border-bottom: 1px solid #e5e7eb;">Name</td>
-              <td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb;">${name}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 12px; font-weight: bold; color: #374151; border-bottom: 1px solid #e5e7eb;">Email</td>
-              <td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb;">${email}</td>
-            </tr>
-            <tr>
-              <td style="padding: 8px 12px; font-weight: bold; color: #374151; border-bottom: 1px solid #e5e7eb;">Subject</td>
-              <td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb;">${subject}</td>
-            </tr>
-          </table>
-          <div style="margin-top: 16px; padding: 16px; background: #f9fafb; border-radius: 8px;">
-            <h3 style="color: #374151; margin: 0 0 8px;">Message:</h3>
-            <p style="color: #4b5563; line-height: 1.6; white-space: pre-wrap;">${message}</p>
-          </div>
-          <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 24px 0;" />
-          <p style="color: #9ca3af; font-size: 12px;">Sent from your portfolio contact form</p>
-        </div>
-      `,
+      subject: `Portfolio Contact: ${safeSubject}`,
+      html: buildContactEmailHtml({ name, email, subject, message }),
     });
 
     return NextResponse.json({ success: true });

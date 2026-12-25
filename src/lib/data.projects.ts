@@ -40,7 +40,7 @@ export const projects: Project[] = [
     title: "RefugeeID",
     tagline: "Self-sovereign identity for displaced persons",
     description:
-      "A decentralised identity system for refugee and displaced-person beneficiaries, built as a pnpm monorepo. Field agents issue W3C-style verifiable credentials to a mobile wallet, and verifiers check them by QR — with every cryptographic operation happening on-device so it still works without connectivity.",
+      "A decentralised identity system for refugee and displaced-person beneficiaries, built as a pnpm monorepo. Field agents issue W3C-style verifiable credentials to a mobile wallet, and verifiers check them by QR, with every cryptographic operation happening on-device so it still works without connectivity.",
     status: "shipped",
     outcome:
       "289-file monorepo: API server, mobile wallet, issuer portal and admin console, plus four shared libraries (API client, OpenAPI spec, Zod schemas, database layer).",
@@ -80,14 +80,14 @@ export const projects: Project[] = [
     title: "SMOOTH (rentalsol)",
     tagline: "All-in-one living, services and lifestyle platform",
     description:
-      "Cameroon's all-in-one living platform, spanning property search and booking, home services, concierge errands, administrative paperwork and a jobs board — with MTN Mobile Money and Orange Money payment integration. Structured as a monorepo with a Node/Express API, a React web frontend and a Flutter mobile app.",
+      "Cameroon's all-in-one living platform, spanning property search and booking, home services, concierge errands, administrative paperwork and a jobs board, with MTN Mobile Money and Orange Money payment integration. Structured as a monorepo with a Node/Express API, a React web frontend and a Flutter mobile app.",
     status: "shipped",
     outcome:
       "Monorepo with server, web and mobile apps, plus written SRS and API contract docs and a Trello automation script.",
     problem:
       "Finding housing and managing the administrative tasks that come with it means juggling separate agents, apps and payments across a fragmented market.",
     solution:
-      "One platform covering the whole tenant journey — discovery, booking, services, documents and payments — in a bilingual, mobile-first interface.",
+      "One platform covering the whole tenant journey, discovery, booking, services, documents and payments, in a bilingual, mobile-first interface.",
     features: [
       "Property listings across buy, rent, short/long-term, commercial and land",
       "Home services: cleaning, caregiving, home chefs",
@@ -118,7 +118,7 @@ export const projects: Project[] = [
     title: "NFC Bank Loan Management",
     tagline: "Loan processing system from a banking internship",
     description:
-      "A loan management system covering the full lending lifecycle — application intake, credit assessment, approval routing, repayment schedules, delinquency monitoring and management reporting.",
+      "A loan management system covering the full lending lifecycle, application intake, credit assessment, approval routing, repayment schedules, delinquency monitoring and management reporting.",
     status: "shipped",
     outcome:
       "Delivered during an engineering internship inside a live banking environment, with strict security and documentation requirements.",
@@ -136,7 +136,7 @@ export const projects: Project[] = [
     ],
     technologies: ["Java", "Spring Boot", "MySQL", "Git", "REST APIs"],
     lessonsLearned:
-      "Enterprise banking software is mostly about auditability and access control — the interesting logic is a smaller part of the work than the discipline around it.",
+      "Enterprise banking software is mostly about auditability and access control, the interesting logic is a smaller part of the work than the discipline around it.",
     screenshots: ["/projects/nfc-loan-1.jpg"],
     year: "2025",
   },
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     title: "Next.js Dashboard",
     tagline: "Full-stack dashboard built while learning the App Router",
     description:
-      "A dashboard application covering authentication, database integration, invoices, customers and revenue charts — built as a study of the Next.js App Router, server components and typed data access.",
+      "A dashboard application covering authentication, database integration, invoices, customers and revenue charts, built as a study of the Next.js App Router, server components and typed data access.",
     status: "shipped",
     outcome: "Next.js App Router application with auth, database integration and charting.",
     problem: "Learning server components and typed data fetching properly requires a real application, not isolated examples.",
@@ -183,7 +183,7 @@ export const projects: Project[] = [
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Tailwind CSS"],
     repo: "https://github.com/ANGELcode-coder/nextjs-dashboard",
     lessonsLearned:
-      "Server components change where you put data access and loading state — moving a query into a server component removed most of the client fetching code.",
+      "Server components change where you put data access and loading state, moving a query into a server component removed most of the client fetching code.",
     screenshots: ["/projects/dashboard-1.png"],
     year: "2024",
   },
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     status: "progress",
     outcome: "Currently in design: architecture, ledger rules and compliance scope.",
     problem:
-      "Mobile-money ecosystems are fragmented — each operator runs a closed loop, so users and small businesses juggle multiple apps and balances.",
+      "Mobile-money ecosystems are fragmented, each operator runs a closed loop, so users and small businesses juggle multiple apps and balances.",
     solution:
       "A shared ledger with pluggable per-country mobile-money adapters, tiered KYC/AML checks and merchant settlement reporting.",
     features: [
@@ -229,7 +229,7 @@ export const projects: Project[] = [
     status: "progress",
     outcome: "Specification and architecture phase; public repository opened as the concept is formalised.",
     problem:
-      "Solar installations degrade quietly — without monitoring, underperforming panels and failing batteries go unnoticed until output drops.",
+      "Solar installations degrade quietly, without monitoring, underperforming panels and failing batteries go unnoticed until output drops.",
     solution:
       "Live generation and storage telemetry paired with automated power-management rules and scheduled maintenance workflows.",
     features: [
@@ -254,7 +254,7 @@ export const projects: Project[] = [
     problem:
       "Nature identification tools either require an internet connection or push people toward more screen time rather than less.",
     solution:
-      "A lightweight identification flow that runs close to the user and gets out of the way — identify the thing, then return attention to the outdoors.",
+      "A lightweight identification flow that runs close to the user and gets out of the way, identify the thing, then return attention to the outdoors.",
     features: [
       "Image capture and identification",
       "Open-weight vision model inference",
@@ -321,7 +321,7 @@ export const projects: Project[] = [
     title: "Pharmacy",
     tagline: "Pharmacy and health mobile application",
     description:
-      "A React Native application for finding pharmacies, searching for medications and booking consultations — an early mobile project from my React Native period.",
+      "A React Native application for finding pharmacies, searching for medications and booking consultations, an early mobile project from my React Native period.",
     status: "progress",
     outcome: "Early mobile build; code is archived in-repository as a zip pending cleanup.",
     problem:
@@ -347,7 +347,7 @@ export const projects: Project[] = [
     description:
       "The site you are reading. Next.js App Router, Tailwind CSS and Framer Motion, with a generated-PDF resume, contact API and blog feed. Public, and open to issues or pull requests.",
     status: "openSource",
-    outcome: "Next.js 16, TypeScript, Tailwind v4 — deployed and public.",
+    outcome: "Next.js 16, TypeScript, Tailwind v4, deployed and public.",
     features: [
       "Server-rendered App Router pages",
       "Client-generated PDF resume",
@@ -377,7 +377,7 @@ export const archivedProjects = [
   {
     title: "architectureVC",
     description:
-      "Architecture documentation and design artefacts for a virtual-card payment system — written analysis and reference material rather than shipped software.",
+      "Architecture documentation and design artefacts for a virtual-card payment system, written analysis and reference material rather than shipped software.",
     technologies: ["System Design", "Payments Architecture"],
     repo: "https://github.com/ANGELcode-coder/architectureVC",
     year: "2025",
@@ -388,13 +388,13 @@ export const archivedProjects = [
 export const openSourceRepos = [
   {
     name: "RefugeeID",
-    description: "Self-sovereign identity platform — API, wallet, issuer and admin apps.",
+    description: "Self-sovereign identity platform: API, wallet, issuer and admin apps.",
     url: "https://github.com/ANGELcode-coder/RefugeeID",
     language: "TypeScript",
   },
   {
     name: "rentalsol",
-    description: "SMOOTH — all-in-one living, services and lifestyle platform.",
+    description: "SMOOTH: all-in-one living, services and lifestyle platform.",
     url: "https://github.com/ANGELcode-coder/rentalsol",
     language: "JavaScript",
   },
@@ -408,7 +408,7 @@ export const openSourceRepos = [
     name: "ILLUNEX",
     description: "Solar energy and power management platform (in progress).",
     url: "https://github.com/ANGELcode-coder/ILLUNEX",
-    language: "—",
+    language: "-",
   },
   {
     name: "house_rental",

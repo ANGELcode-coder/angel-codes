@@ -9,11 +9,11 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-neon-pink text-void hover:bg-neon-pink/85 hover:glow",
+          "bg-primary text-primary-foreground hover:bg-primary/90",
         neon:
-          "border border-neon-cyan/50 bg-neon-cyan/5 text-neon-cyan hover:bg-neon-cyan hover:text-void hover:glow-cyan",
+          "border border-border bg-card text-foreground hover:border-primary/40 hover:text-primary",
         violet:
-          "border border-neon-violet/50 bg-neon-violet/5 text-neon-violet hover:bg-neon-violet hover:text-void",
+          "border border-border bg-secondary text-secondary-foreground hover:bg-secondary/80",
         outline:
           "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
