@@ -104,8 +104,8 @@ export function Resume() {
               <div className="flex flex-wrap gap-2">
                 {[
                   "TypeScript", "JavaScript", "Python", "Java", "Kotlin", "SQL",
-                  "React", "Next.js", "Vite", "Tailwind CSS",
-                  "Node.js", "Express", "NestJS", "REST APIs",
+                  "MERN Stack", "React", "Next.js", "Vite", "Tailwind CSS",
+                  "Node.js", "Express.js", "MongoDB", "NestJS", "REST APIs",
                   "PostgreSQL", "MySQL", "Supabase", "Docker",
                 ].map((skill) => (
                   <span

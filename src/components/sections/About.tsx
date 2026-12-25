@@ -36,7 +36,7 @@ export function About() {
           <div className="lg:col-span-3">
             <FadeIn y={16} duration={0.45} amount={0.25}>
               <p className="text-base md:text-lg text-muted-foreground leading-relaxed mb-6">
-                I&apos;m a Computer Engineering student and hands-on software developer with practical
+                I&apos;m a Computer Engineering graduate and software developer with practical
                 experience across full-stack development, REST APIs, databases, authentication,
                 testing and deployment. My work spans management platforms, dashboards and internal
                 digital solutions, including an engineering internship at NFC Bank that exposed me

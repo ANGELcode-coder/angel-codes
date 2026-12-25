@@ -141,7 +141,8 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply font-sans scroll-smooth;
+    @apply font-sans;
+    scroll-behavior: auto;
   }
   body {
     @apply bg-background text-foreground;
@@ -236,19 +237,6 @@
 
 .animate-fade-in-up { animation: fade-in-up 0.5s ease-out forwards; }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: var(--muted); }
 
@@ -259,6 +247,124 @@ html.lenis body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
+}
+
+@keyframes scroll-down-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.scroll-down-badge-spin {
+  animation: scroll-down-spin 12s linear infinite;
+}
+
+@keyframes open-for-work-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes open-for-work-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
+}
+
+.open-for-work-badge {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    linear-gradient(
+      110deg,
+      color-mix(in oklab, var(--primary) 70%, transparent),
+      color-mix(in oklab, var(--accent) 80%, transparent),
+      color-mix(in oklab, var(--primary) 70%, transparent)
+    ) border-box;
+  background-size: 100% 100%, 220% 100%;
+  border: 1px solid transparent;
+  animation: open-for-work-shimmer 3.2s linear infinite;
+}
+
+.open-for-work-dot {
+  animation: open-for-work-pulse 1.8s ease-in-out infinite;
+}
+
+.developer-character {
+  --char-indigo: var(--primary);
+  --char-coral: var(--accent);
+  --char-ink: var(--foreground);
+  --char-shirt: color-mix(in oklab, var(--card) 70%, white);
+  --stride: 0deg;
+}
+
+.dark .developer-character {
+  --char-shirt: color-mix(in oklab, var(--card) 55%, #f4f4f5);
+}
+
+.developer-character .char-leg,
+.developer-character .char-arm,
+.developer-character .char-body {
+  transform-box: fill-box;
+}
+
+.developer-character.is-walking .char-leg-left,
+.developer-character.is-walking .char-arm-right {
+  animation: char-stride-a 0.56s ease-in-out infinite;
+}
+
+.developer-character.is-walking .char-leg-right,
+.developer-character.is-walking .char-arm-left {
+  animation: char-stride-b 0.56s ease-in-out infinite;
+}
+
+.developer-character.is-walking .char-body {
+  animation: char-bob 0.56s ease-in-out infinite;
+}
+
+.developer-character.is-scroll-walk .char-leg-left,
+.developer-character.is-scroll-walk .char-arm-right {
+  transform: rotate(var(--stride));
+  transform-origin: 50% 8%;
+}
+
+.developer-character.is-scroll-walk .char-leg-right,
+.developer-character.is-scroll-walk .char-arm-left {
+  transform: rotate(calc(var(--stride) * -1));
+  transform-origin: 50% 8%;
+}
+
+.developer-character.is-sitting .char-leg-left {
+  transform: rotate(78deg);
+  transform-origin: 50% 8%;
+}
+
+.developer-character.is-sitting .char-leg-right {
+  transform: rotate(68deg);
+  transform-origin: 50% 8%;
+}
+
+.developer-character.is-welcoming .char-arm-left {
+  transform: rotate(-58deg);
+  transform-origin: 80% 12%;
+}
+
+.developer-character.is-welcoming .char-arm-right {
+  transform: rotate(58deg);
+  transform-origin: 20% 12%;
+}
+
+@keyframes char-stride-a {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+@keyframes char-stride-b {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes char-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -273,5 +379,16 @@ html.lenis body {
 
   .card-lift:hover {
     transform: none;
+  }
+
+  .open-for-work-badge,
+  .open-for-work-dot,
+  .scroll-down-badge-spin,
+  .developer-character.is-walking .char-leg-left,
+  .developer-character.is-walking .char-leg-right,
+  .developer-character.is-walking .char-arm-left,
+  .developer-character.is-walking .char-arm-right,
+  .developer-character.is-walking .char-body {
+    animation: none !important;
   }
 }

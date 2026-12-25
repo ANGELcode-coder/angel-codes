@@ -3,7 +3,7 @@ import { FadeIn } from "@/components/ui/FadeIn";
 
 export function Statistics() {
   return (
-    <section className="py-12 md:py-16 relative" aria-label="Statistics">
+    <section id="stats" className="py-12 md:py-16 relative" aria-label="Statistics">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
           {statistics.map((stat, i) => (

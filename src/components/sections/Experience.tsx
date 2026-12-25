@@ -10,7 +10,7 @@ export function Experience() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           title="Experience"
-          subtitle="Roles across consulting, banking, freelance work, and study"
+          subtitle="Roles across consulting, banking, freelance work, and completed study"
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto">

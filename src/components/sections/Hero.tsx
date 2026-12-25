@@ -1,70 +1,66 @@
-import Image from "next/image";
 import { Mail, MapPin } from "lucide-react";
 import { personalInfo } from "@/lib/data";
 import { SiGithub, SiDevdotto } from "react-icons/si";
 import { FaLinkedin } from "react-icons/fa";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { HeroActions } from "@/components/sections/HeroActions";
+import { OpenForWorkBadge } from "@/components/ui/OpenForWorkBadge";
+import { HeroStage } from "@/components/character/HeroStage";
+import { HeroWireframe } from "@/components/sections/HeroWireframe";
+import { ScrollDownBadge } from "@/components/ui/ScrollDownBadge";
 
 const roles = [
-  "Full-stack engineer",
-  "Fintech & banking systems",
-  "REST APIs & databases",
+  "Computer Engineering graduate",
+  "Full-stack / MERN engineer",
+  "Cloud software engineer",
 ];
 
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[100svh] flex items-center pt-24 pb-16"
+      className="relative min-h-[100svh] flex items-center pt-20 pb-10 overflow-hidden"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_80%_0%,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_60%),radial-gradient(ellipse_45%_35%_at_0%_72%,color-mix(in_oklab,var(--accent)_10%,transparent),transparent_70%)]"
       />
+      <HeroWireframe />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <FadeIn className="order-2 lg:order-1" mode="mount" y={18} duration={0.5}>
-            <div className="inline-flex items-center gap-2 mb-6 px-3 py-1.5 rounded-full border border-border bg-card text-sm text-foreground">
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500/70 animate-ping motion-reduce:animate-none" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-              </span>
-              Available for work
-            </div>
+        <FadeIn mode="mount" y={18} duration={0.5}>
+          <OpenForWorkBadge />
+          <HeroStage />
 
-            <p className="text-sm font-medium text-accent mb-3">Hello, I&apos;m</p>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-heading font-semibold tracking-tight text-foreground leading-[1.1] mb-4">
-              {personalInfo.name}
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-xl leading-relaxed mb-6">
-              {personalInfo.tagline}
-            </p>
+          <p className="text-base md:text-lg font-light text-muted-foreground max-w-2xl leading-relaxed mb-4">
+            {personalInfo.tagline}
+          </p>
 
-            <div className="flex flex-wrap gap-2 mb-8">
-              {roles.map((role) => (
-                <span
-                  key={role}
-                  className="px-3 py-1.5 rounded-full text-sm border border-border bg-card text-foreground"
-                >
-                  {role}
-                </span>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3 mb-8">
-              <HeroActions />
-              <a
-                href={personalInfo.social.email}
-                className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent/40 transition-colors"
+          <div className="flex flex-wrap gap-2 mb-5">
+            {roles.map((role) => (
+              <span
+                key={role}
+                className="px-3 py-1.5 rounded-full text-sm border border-border bg-card text-foreground"
               >
-                <Mail className="w-4 h-4" />
-                Contact
-              </a>
-            </div>
+                {role}
+              </span>
+            ))}
+          </div>
 
-            <div className="flex items-center gap-4 mb-10">
+          <div className="flex flex-wrap items-center gap-3 mb-5">
+            <HeroActions />
+            <a
+              href={personalInfo.social.email}
+              className="inline-flex items-center gap-2 h-11 px-5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent/40 transition-colors"
+            >
+              <Mail className="w-4 h-4" />
+              Contact
+            </a>
+            <ScrollDownBadge />
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+            <div className="flex flex-wrap items-center gap-4">
               {[
                 { icon: SiGithub, href: personalInfo.social.github, label: "GitHub" },
                 { icon: FaLinkedin, href: personalInfo.social.linkedin, label: "LinkedIn" },
@@ -93,30 +89,8 @@ export function Hero() {
                 {personalInfo.location}
               </span>
             </div>
-          </FadeIn>
-
-          <FadeIn
-            className="order-1 lg:order-2 flex justify-center lg:justify-end"
-            mode="mount"
-            y={18}
-            delay={0.08}
-            duration={0.55}
-          >
-            <div className="relative w-full max-w-[220px] sm:max-w-xs lg:max-w-md">
-              <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/20 via-transparent to-accent/25" />
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-lg">
-                <Image
-                  src="/profile.jpg"
-                  alt="Angel Zee Ngoh"
-                  width={640}
-                  height={640}
-                  className="w-full h-auto object-cover aspect-square"
-                  priority
-                />
-              </div>
-            </div>
-          </FadeIn>
-        </div>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

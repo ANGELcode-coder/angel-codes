@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { cn } from "@/lib/utils";
 import { navLinks } from "@/lib/data";
+import { BrandMark } from "@/components/layout/BrandMark";
+import { scrollToSection, scrollToTop } from "@/lib/scroll";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -65,11 +67,7 @@ export function Navbar() {
       return;
     }
 
-    const el = document.getElementById(id);
-    if (el) {
-      const top = el.getBoundingClientRect().top + window.scrollY - 80;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
+    scrollToSection(id);
   };
 
   return (
@@ -88,13 +86,11 @@ export function Navbar() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 md:h-[4.5rem]">
             <button
-              onClick={() => (onHome ? window.scrollTo({ top: 0, behavior: "smooth" }) : router.push("/"))}
-              className="flex items-center gap-2 font-heading font-semibold text-foreground cursor-pointer"
+              onClick={() => (onHome ? scrollToTop() : router.push("/"))}
+              className="flex items-center text-foreground cursor-pointer"
+              aria-label="Angel.Codes home"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-sm font-bold">
-                A
-              </span>
-              Angel Codes
+              <BrandMark />
             </button>
 
             <div className="hidden md:flex items-center gap-1">
